@@ -1,7 +1,11 @@
 Items.TDO_Juggernaut$(tier):
   $instances:
-    - { tier: Rare,              nextTier: Items.TDO_JuggernautEpic,              quality: Rare,              humanity: 18, lockDur: 4,  maxRadius: 15, absorbCap: 500,  cooldown: 60, dmgReduction: 5,  fallReduction: 20 }
-    - { tier: Epic,              nextTier: Items.TDO_JuggernautLegendary,         quality: Epic,              humanity: 20, lockDur: 6,  maxRadius: 20, absorbCap: 1000, cooldown: 50, dmgReduction: 7,  fallReduction: 25 }
+    - { tier: Uncommon,           nextTier: Items.TDO_JuggernautUncommonPlus,           quality: Uncommon, lockDur: 3, maxRadius: 11.25, absorbCap: 375, cooldown: 67.5, dmgReduction: 3.75, fallReduction: 15 }
+    - { tier: UncommonPlus,       nextTier: Items.TDO_JuggernautRare,                   quality: UncommonPlus, lockDur: 3.5, maxRadius: 13.125, absorbCap: 437.5, cooldown: 63.75, dmgReduction: 4.375, fallReduction: 17.5 }
+    - { tier: Rare,              nextTier: Items.TDO_JuggernautRarePlus,              quality: Rare,              humanity: 18, lockDur: 4,  maxRadius: 15, absorbCap: 500,  cooldown: 60, dmgReduction: 5,  fallReduction: 20 }
+    - { tier: RarePlus,           nextTier: Items.TDO_JuggernautEpic,                   quality: RarePlus, lockDur: 5, maxRadius: 17.5, absorbCap: 750, cooldown: 55, dmgReduction: 6, fallReduction: 22.5 }
+    - { tier: Epic,              nextTier: Items.TDO_JuggernautEpicPlus,         quality: Epic,              humanity: 20, lockDur: 6,  maxRadius: 20, absorbCap: 1000, cooldown: 50, dmgReduction: 7,  fallReduction: 25 }
+    - { tier: EpicPlus,           nextTier: Items.TDO_JuggernautLegendary,              quality: EpicPlus, lockDur: 7, maxRadius: 22.5, absorbCap: 1250, cooldown: 47.5, dmgReduction: 8.5, fallReduction: 27.5 }
     - { tier: Legendary,         nextTier: Items.TDO_JuggernautLegendaryPlus,     quality: Legendary,         humanity: 25, lockDur: 8,  maxRadius: 25, absorbCap: 1500, cooldown: 45, dmgReduction: 10, fallReduction: 30 }
     - { tier: LegendaryPlus,     nextTier: Items.TDO_JuggernautLegendaryPlusPlus, quality: LegendaryPlus,     humanity: 30, lockDur: 10, maxRadius: 30, absorbCap: 1500, cooldown: 40, dmgReduction: 12, fallReduction: 35 }
     - { tier: LegendaryPlusPlus, nextTier: None,                                  quality: LegendaryPlusPlus, humanity: 35, lockDur: 12, maxRadius: 35, absorbCap: 1500, cooldown: 35, dmgReduction: 15, fallReduction: 40 }
@@ -170,7 +174,9 @@ Items.TDO_Juggernaut$(tier):
         localizedDescription: LocKey#Attunement-TDO-Juggernaut-Desc
         localizedName: LocKey#Attunement-TDO-Juggernaut-Name
         floatValues:
-          - 2
+          - $(dmgReduction)
+          - $(fallReduction)
+          - 0
           - 0
         intValues: []
         nameValues: []
@@ -450,6 +456,58 @@ StatusEffects.TDO_JuggernautCooldown_T5_DurMod:
   modifierType: Additive
   statType: BaseStats.MaxDuration
   value: 35
+
+StatusEffects.TDO_JuggernautCooldown_T6:
+  $base: StatusEffects.TDO_JuggernautCooldown_T1
+  duration: StatusEffects.TDO_JuggernautCooldown_T6_Dur
+
+StatusEffects.TDO_JuggernautCooldown_T6_Dur:
+  $base: StatusEffects.TDO_JuggernautCooldown_T1_Dur
+  statModifiers:
+    - StatusEffects.TDO_JuggernautCooldown_T6_DurMod
+
+StatusEffects.TDO_JuggernautCooldown_T6_DurMod:
+  $base: StatusEffects.TDO_JuggernautCooldown_T1_DurMod
+  value: 67.5
+
+StatusEffects.TDO_JuggernautCooldown_T7:
+  $base: StatusEffects.TDO_JuggernautCooldown_T1
+  duration: StatusEffects.TDO_JuggernautCooldown_T7_Dur
+
+StatusEffects.TDO_JuggernautCooldown_T7_Dur:
+  $base: StatusEffects.TDO_JuggernautCooldown_T1_Dur
+  statModifiers:
+    - StatusEffects.TDO_JuggernautCooldown_T7_DurMod
+
+StatusEffects.TDO_JuggernautCooldown_T7_DurMod:
+  $base: StatusEffects.TDO_JuggernautCooldown_T1_DurMod
+  value: 63.75
+
+StatusEffects.TDO_JuggernautCooldown_T8:
+  $base: StatusEffects.TDO_JuggernautCooldown_T1
+  duration: StatusEffects.TDO_JuggernautCooldown_T8_Dur
+
+StatusEffects.TDO_JuggernautCooldown_T8_Dur:
+  $base: StatusEffects.TDO_JuggernautCooldown_T1_Dur
+  statModifiers:
+    - StatusEffects.TDO_JuggernautCooldown_T8_DurMod
+
+StatusEffects.TDO_JuggernautCooldown_T8_DurMod:
+  $base: StatusEffects.TDO_JuggernautCooldown_T1_DurMod
+  value: 55
+
+StatusEffects.TDO_JuggernautCooldown_T9:
+  $base: StatusEffects.TDO_JuggernautCooldown_T1
+  duration: StatusEffects.TDO_JuggernautCooldown_T9_Dur
+
+StatusEffects.TDO_JuggernautCooldown_T9_Dur:
+  $base: StatusEffects.TDO_JuggernautCooldown_T1_Dur
+  statModifiers:
+    - StatusEffects.TDO_JuggernautCooldown_T9_DurMod
+
+StatusEffects.TDO_JuggernautCooldown_T9_DurMod:
+  $base: StatusEffects.TDO_JuggernautCooldown_T1_DurMod
+  value: 47.5
 
 Vendors.TDO_JuggernautStock$(tier):
   $instances:

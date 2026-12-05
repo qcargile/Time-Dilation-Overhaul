@@ -42,27 +42,25 @@ public final const func Test(const activatorObject: wref<GameObject>, const hotS
   return false;
 }
 
+public func TDO_Kurosawa_TierForItemTDB(itemTDB: TweakDBID) -> Int32 {
+  if Equals(itemTDB, t"Items.TDO_KurosawaUncommon") { return 1; }
+  if Equals(itemTDB, t"Items.TDO_KurosawaUncommonPlus") { return 2; }
+  if Equals(itemTDB, t"Items.TDO_KurosawaRare") { return 3; }
+  if Equals(itemTDB, t"Items.TDO_KurosawaRarePlus") { return 4; }
+  if Equals(itemTDB, t"Items.TDO_Kurosawa") { return 5; }
+  if Equals(itemTDB, t"Items.TDO_KurosawaPlus") { return 6; }
+  if Equals(itemTDB, t"Items.TDO_KurosawaLegendary") { return 7; }
+  if Equals(itemTDB, t"Items.TDO_KurosawaLegendaryPlus") { return 8; }
+  if Equals(itemTDB, t"Items.TDO_KurosawaLegendaryPlusPlus") { return 9; }
+  return 0;
+}
+
+public func TDO_Kurosawa_TierSteps(tier: Int32) -> Int32 {
+  return tier - Clamp(tier, 5, 6);
+}
+
 public func TDO_Kurosawa_IsEquipped(player: ref<PlayerPuppet>) -> Bool {
-  let es: ref<EquipmentSystem> = EquipmentSystem.GetInstance(player);
-  if !IsDefined(es) {
-    return false;
-  }
-  let pd: ref<EquipmentSystemPlayerData> = es.GetPlayerData(player);
-  if !IsDefined(pd) {
-    return false;
-  }
-  let i: Int32 = 0;
-  while i < 3 {
-    let itemID: ItemID = pd.GetItemInEquipSlot(gamedataEquipmentArea.SystemReplacementCW, i);
-    if ItemID.IsValid(itemID) {
-      let tdb: TweakDBID = ItemID.GetTDBID(itemID);
-      if Equals(tdb, t"Items.TDO_Kurosawa") || Equals(tdb, t"Items.TDO_KurosawaPlus") {
-        return true;
-      }
-    }
-    i += 1;
-  }
-  return false;
+  return TDO_Kurosawa_GetEquippedTier(player) > 0;
 }
 
 public func TDO_Kurosawa_IsActive(player: ref<PlayerPuppet>) -> Bool {
@@ -75,57 +73,59 @@ public func TDO_Kurosawa_IsActive(player: ref<PlayerPuppet>) -> Bool {
   return TDO_Kurosawa_IsEquipped(player);
 }
 
-public func TDO_Kurosawa_IsPlusEquipped(player: ref<PlayerPuppet>) -> Bool {
-  let es: ref<EquipmentSystem> = EquipmentSystem.GetInstance(player);
-  if !IsDefined(es) {
-    return false;
-  }
-  let pd: ref<EquipmentSystemPlayerData> = es.GetPlayerData(player);
-  if !IsDefined(pd) {
-    return false;
-  }
-  let i: Int32 = 0;
-  while i < 3 {
-    let itemID: ItemID = pd.GetItemInEquipSlot(gamedataEquipmentArea.SystemReplacementCW, i);
-    if ItemID.IsValid(itemID) {
-      if Equals(ItemID.GetTDBID(itemID), t"Items.TDO_KurosawaPlus") {
-        return true;
-      }
-    }
-    i += 1;
-  }
-  return false;
+public func TDO_Kurosawa_GetHealPct(tier: Int32) -> Float {
+  let heal: Float = tier < 6 ? TDOConfig.KurosawaPOPHealPctBase() : TDOConfig.KurosawaPOPHealPctPlus();
+  return MinF(100.0, TDOConfig.ScaleQuality(heal, TDO_Kurosawa_TierSteps(tier)));
 }
 
-public func TDO_Kurosawa_ComputeAttunementBonus(player: ref<PlayerPuppet>) -> Float {
-  let stats: ref<StatsSystem> = GameInstance.GetStatsSystem(player.GetGame());
-  let pid: StatsObjectID = Cast<StatsObjectID>(player.GetEntityID());
-  let body: Float = stats.GetStatValue(pid, gamedataStatType.Strength);
-  let perPoint: Float = TDOConfig.KurosawaAttunementPerPointPct() / 100.0;
-  let cap: Float = TDOConfig.KurosawaAttunementPerAttrCapPct() / 100.0;
-  let bonus: Float = body * perPoint;
-  if bonus > cap {
-    bonus = cap;
+public func TDO_Kurosawa_GetDuration(tier: Int32) -> Float {
+  return TDOConfig.ScaleQuality(TDOConfig.KurosawaDuration(), TDO_Kurosawa_TierSteps(tier));
+}
+
+public func TDO_Kurosawa_GetSlow(tier: Int32) -> Float {
+  return 1.0 - MinF(0.99, TDOConfig.ScaleQuality(1.0 - TDOConfig.KurosawaIndividualSlowMult(), TDO_Kurosawa_TierSteps(tier)));
+}
+
+public func TDO_Kurosawa_GetEquippedTier(player: ref<PlayerPuppet>) -> Int32 {
+  if !IsDefined(player) {
+    return 0;
   }
-  return bonus;
+  let data: ref<EquipmentSystemPlayerData> = EquipmentSystem.GetData(player);
+  if !IsDefined(data) {
+    return 0;
+  }
+  let slotCount: Int32 = data.GetNumberOfSlots(gamedataEquipmentArea.SystemReplacementCW, true);
+  let slot: Int32 = 0;
+  let tier: Int32 = 0;
+  while slot < slotCount {
+    let itemID: ItemID = data.GetItemInEquipSlot(gamedataEquipmentArea.SystemReplacementCW, slot);
+    if ItemID.IsValid(itemID) {
+      tier = Max(tier, TDO_Kurosawa_TierForItemTDB(ItemID.GetTDBID(itemID)));
+    }
+    slot += 1;
+  }
+  return tier;
+}
+
+public func TDO_Kurosawa_GetRefundPerBody(tier: Int32) -> Float {
+  let cap: Float = TDOConfig.KurosawaAttunementPerAttrCapPct();
+  if cap <= 0.0 {
+    return 0.0;
+  }
+  let perBody: Float = TDOConfig.KurosawaAttunementPerPointPct() * TDOConfig.KurosawaPOPRefundAttunementBonus() / cap;
+  return TDOConfig.ScaleQuality(perBody, TDO_Kurosawa_TierSteps(tier));
+}
+
+public func TDO_Kurosawa_GetBodyRefund(body: Float, tier: Int32) -> Float {
+  let maxBonus: Float = TDOConfig.ScaleQuality(TDOConfig.KurosawaPOPRefundAttunementBonus(), TDO_Kurosawa_TierSteps(tier));
+  return ClampF(body * TDO_Kurosawa_GetRefundPerBody(tier), 0.0, maxBonus);
 }
 
 public func TDO_Kurosawa_ComputePOPRefund(player: ref<PlayerPuppet>) -> Float {
-  let base: Float = TDOConfig.KurosawaPOPRefundBase();
-  let bonus: Float = TDOConfig.KurosawaPOPRefundAttunementBonus();
-  let cap: Float = TDOConfig.KurosawaAttunementPerAttrCapPct() / 100.0;
-  if cap <= 0.0 {
-    return base;
-  }
-  let attBonus: Float = TDO_Kurosawa_ComputeAttunementBonus(player);
-  let ratio: Float = attBonus / cap;
-  if ratio > 1.0 {
-    ratio = 1.0;
-  }
-  if ratio < 0.0 {
-    ratio = 0.0;
-  }
-  return base + ratio * bonus;
+  let stats: ref<StatsSystem> = GameInstance.GetStatsSystem(player.GetGame());
+  let body: Float = stats.GetStatValue(Cast<StatsObjectID>(player.GetEntityID()), gamedataStatType.Strength);
+  let tier: Int32 = TDO_Kurosawa_GetEquippedTier(player);
+  return TDOConfig.ScaleQuality(TDOConfig.KurosawaPOPRefundBase(), TDO_Kurosawa_TierSteps(tier)) + TDO_Kurosawa_GetBodyRefund(body, tier);
 }
 
 public func TDO_Kurosawa_ApplySlowToNPC(npc: ref<NPCPuppet>, player: ref<PlayerPuppet>) -> Void {
@@ -135,7 +135,7 @@ public func TDO_Kurosawa_ApplySlowToNPC(npc: ref<NPCPuppet>, player: ref<PlayerP
   if TDO_IsPlayerInVehicle(player) {
     return;
   }
-  npc.SetIndividualTimeDilation(n"TDO_KurosawaSlow", TDOConfig.KurosawaIndividualSlowMult(), TDOConfig.KurosawaSlowDuration(), n"None", n"None", false, false);
+  npc.SetIndividualTimeDilation(n"TDO_KurosawaSlow", TDO_Kurosawa_GetSlow(TDO_Kurosawa_GetEquippedTier(player)), TDOConfig.KurosawaSlowDuration(), n"None", n"None", false, false);
   StatusEffectHelper.ApplyStatusEffect(npc, t"StatusEffects.TDO_KurosawaSlowMark");
   let id: EntityID = npc.GetEntityID();
   if !ArrayContains(player.m_tdoKurosawaSlowedNPCs, id) {
@@ -242,12 +242,7 @@ public class TDO_KurosawaPOP extends DelayCallback {
       GameObjectEffectHelper.StartEffectEvent(npc, n"blood_headshot");
       GameObjectEffectHelper.StartEffectEvent(npc, n"takedown_aerial_front_blood_ground");
     }
-    let healPct: Float;
-    if TDO_Kurosawa_IsPlusEquipped(this.m_player) {
-      healPct = TDOConfig.KurosawaPOPHealPctPlus();
-    } else {
-      healPct = TDOConfig.KurosawaPOPHealPctBase();
-    }
+    let healPct: Float = TDO_Kurosawa_GetHealPct(TDO_Kurosawa_GetEquippedTier(this.m_player));
     if healPct > 0.0 {
       let pools: ref<StatPoolsSystem> = GameInstance.GetStatPoolsSystem(gi);
       let stats: ref<StatsSystem> = GameInstance.GetStatsSystem(gi);
@@ -274,15 +269,17 @@ public class TDO_KurosawaReAssertCallback extends DelayCallback {
       return;
     }
     let gi: GameInstance = this.m_player.GetGame();
+    let tier: Int32 = TDO_Kurosawa_GetEquippedTier(this.m_player);
+    let slow: Float = TDO_Kurosawa_GetSlow(tier);
     let i: Int32 = 0;
     while i < ArraySize(this.m_player.m_tdoKurosawaSlowedNPCs) {
       let npc: ref<NPCPuppet> = GameInstance.FindEntityByID(gi, this.m_player.m_tdoKurosawaSlowedNPCs[i]) as NPCPuppet;
       if IsDefined(npc) && !npc.IsDead() && !npc.HasIndividualTimeDilation(n"TDO_KurosawaSlow") {
-        npc.SetIndividualTimeDilation(n"TDO_KurosawaSlow", TDOConfig.KurosawaIndividualSlowMult(), TDOConfig.KurosawaSlowDuration(), n"None", n"None", false, false);
+        npc.SetIndividualTimeDilation(n"TDO_KurosawaSlow", slow, TDOConfig.KurosawaSlowDuration(), n"None", n"None", false, false);
       }
       i += 1;
     }
-    let baseDur: Float = TDOConfig.KurosawaDuration();
+    let baseDur: Float = TDO_Kurosawa_GetDuration(tier);
     this.m_player.m_tdoKurosawaRemaining -= this.m_interval;
     let poolPct: Float = ClampF(this.m_player.m_tdoKurosawaRemaining / baseDur * 100.0, 0.0, 100.0);
     GameInstance.GetStatPoolsSystem(gi).RequestSettingStatPoolValue(Cast<StatsObjectID>(this.m_player.GetEntityID()), gamedataStatPoolType.SandevistanCharge, poolPct, null);
@@ -307,7 +304,7 @@ protected func OnEnter(stateContext: ref<StateContext>, scriptInterface: ref<Sta
     if TDOConfig.KurosawaEnabled() && TDO_Kurosawa_IsEquipped(player) {
       player.m_tdoKurosawaSandyActive = true;
       TDOInfo("Kurosawa", "Sandevistan active (blade slow-transfer armed)");
-      player.m_tdoKurosawaRemaining = TDOConfig.KurosawaDuration();
+      player.m_tdoKurosawaRemaining = TDO_Kurosawa_GetDuration(TDO_Kurosawa_GetEquippedTier(player));
       GameInstance.GetStatPoolsSystem(player.GetGame()).RequestSettingStatPoolValue(Cast<StatsObjectID>(player.GetEntityID()), gamedataStatPoolType.SandevistanCharge, 100.0, null);
       let reCb: ref<TDO_KurosawaReAssertCallback> = new TDO_KurosawaReAssertCallback();
       reCb.m_player = player;
@@ -418,12 +415,7 @@ public final func OnEnter(stateContext: ref<StateContext>, scriptInterface: ref<
     player.m_tdoKurosawaRemaining += refundSeconds;
   }
 
-  let healPct: Float;
-  if TDO_Kurosawa_IsPlusEquipped(player) {
-    healPct = TDOConfig.KurosawaPOPHealPctPlus();
-  } else {
-    healPct = TDOConfig.KurosawaPOPHealPctBase();
-  }
+  let healPct: Float = TDO_Kurosawa_GetHealPct(TDO_Kurosawa_GetEquippedTier(player));
   healPct = healPct * 2.0;
   if healPct > 0.0 {
     let gi: GameInstance = player.GetGame();

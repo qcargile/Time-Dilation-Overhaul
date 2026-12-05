@@ -15,6 +15,27 @@ Items.$(tier):
     - { tier: TDO_QuantumAdvanced }
     - { tier: TDO_QuantumAdvancedPlus }
     - { tier: TDO_QuantumAdvancedPlusPlus }
+    - { tier: TDO_FusilladeUncommon }
+    - { tier: TDO_FusilladeUncommonPlus }
+    - { tier: TDO_FusilladeEpic }
+    - { tier: TDO_FusilladeEpicPlus }
+    - { tier: TDO_FusilladeLegendary }
+    - { tier: TDO_FusilladeLegendaryPlus }
+    - { tier: TDO_FusilladeLegendaryPlusPlus }
+    - { tier: TDO_KurosawaUncommon }
+    - { tier: TDO_KurosawaUncommonPlus }
+    - { tier: TDO_KurosawaRare }
+    - { tier: TDO_KurosawaRarePlus }
+    - { tier: TDO_KurosawaLegendary }
+    - { tier: TDO_KurosawaLegendaryPlus }
+    - { tier: TDO_KurosawaLegendaryPlusPlus }
+    - { tier: TDO_QuantumUncommon }
+    - { tier: TDO_QuantumUncommonPlus }
+    - { tier: TDO_QuantumRare }
+    - { tier: TDO_QuantumRarePlus }
+    - { tier: TDO_QuantumLegendary }
+    - { tier: TDO_QuantumLegendaryPlus }
+    - { tier: TDO_QuantumLegendaryPlusPlus }
   tags:
     - !append-once ChipwareExpansion.CyberwareWithNeuralCost
     - !append-once ChipwareExpansion.PerSecCost

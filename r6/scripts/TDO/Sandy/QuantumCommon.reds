@@ -7,9 +7,6 @@ public func TDO_Quantum_Vec3Str(v: Vector4) -> String {
 }
 
 public func TDO_Quantum_IsEquipped(player: ref<PlayerPuppet>) -> Bool {
-  if !IsDefined(player) {
-    return false;
-  }
   let itemID: ItemID = TDO_Sandy_GetSelectedItem(player);
   return ItemID.IsValid(itemID) && TDO_Quantum_TierForTDB(ItemID.GetTDBID(itemID)) > 0;
 }

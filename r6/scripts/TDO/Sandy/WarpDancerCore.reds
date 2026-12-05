@@ -30,13 +30,7 @@ public let m_warpDancerStoredNPCs: array<wref<NPCPuppet>>;
 public let m_warpDancerComputedStride: Int32;
 
 public func TDO_WarpDancer_IsTDB(tdb: TweakDBID) -> Bool {
-  return Equals(tdb, t"Items.AdvancedSandevistanC3MK3")
-    || Equals(tdb, t"Items.AdvancedSandevistanC3MK3Plus")
-    || Equals(tdb, t"Items.AdvancedSandevistanC3MK4")
-    || Equals(tdb, t"Items.AdvancedSandevistanC3MK4Plus")
-    || Equals(tdb, t"Items.AdvancedSandevistanC3MK5")
-    || Equals(tdb, t"Items.AdvancedSandevistanC3MK5Plus")
-    || Equals(tdb, t"Items.AdvancedSandevistanC3MK5PlusPlus");
+  return TDO_WarpDancer_TierForItemTDB(tdb) > 0;
 }
 
 public func TDO_WarpDancer_IsEquipped(player: ref<PlayerPuppet>) -> Bool {
@@ -49,15 +43,7 @@ public func TDO_WarpDancer_GetEquippedTierIndex(player: ref<PlayerPuppet>) -> In
   if !ItemID.IsValid(itemID) {
     return -1;
   }
-  let tdb: TweakDBID = ItemID.GetTDBID(itemID);
-  if Equals(tdb, t"Items.AdvancedSandevistanC3MK3") { return 0; }
-  if Equals(tdb, t"Items.AdvancedSandevistanC3MK3Plus") { return 1; }
-  if Equals(tdb, t"Items.AdvancedSandevistanC3MK4") { return 2; }
-  if Equals(tdb, t"Items.AdvancedSandevistanC3MK4Plus") { return 3; }
-  if Equals(tdb, t"Items.AdvancedSandevistanC3MK5") { return 4; }
-  if Equals(tdb, t"Items.AdvancedSandevistanC3MK5Plus") { return 5; }
-  if Equals(tdb, t"Items.AdvancedSandevistanC3MK5PlusPlus") { return 6; }
-  return -1;
+  return TDO_WarpDancer_TierForItemTDB(ItemID.GetTDBID(itemID)) - 1;
 }
 
 public func TDO_WarpDancer_IsActive(player: ref<PlayerPuppet>) -> Bool {
@@ -69,13 +55,15 @@ public func TDO_WarpDancer_IsActive(player: ref<PlayerPuppet>) -> Bool {
 
 public func TDO_WarpDancer_GetMoveSpeedSEID(tier: Int32) -> TweakDBID {
   switch tier {
-    case 0: return t"StatusEffects.TDO_WarpDancerMoveSpeed_MK3";
-    case 1: return t"StatusEffects.TDO_WarpDancerMoveSpeed_MK3Plus";
-    case 2: return t"StatusEffects.TDO_WarpDancerMoveSpeed_MK4";
-    case 3: return t"StatusEffects.TDO_WarpDancerMoveSpeed_MK4Plus";
-    case 4: return t"StatusEffects.TDO_WarpDancerMoveSpeed_MK5";
-    case 5: return t"StatusEffects.TDO_WarpDancerMoveSpeed_MK5Plus";
-    case 6: return t"StatusEffects.TDO_WarpDancerMoveSpeed_MK5PlusPlus";
+    case 0: return t"StatusEffects.TDO_WarpDancerMoveSpeed_Uncommon";
+    case 1: return t"StatusEffects.TDO_WarpDancerMoveSpeed_UncommonPlus";
+    case 2: return t"StatusEffects.TDO_WarpDancerMoveSpeed_MK3";
+    case 3: return t"StatusEffects.TDO_WarpDancerMoveSpeed_MK3Plus";
+    case 4: return t"StatusEffects.TDO_WarpDancerMoveSpeed_MK4";
+    case 5: return t"StatusEffects.TDO_WarpDancerMoveSpeed_MK4Plus";
+    case 6: return t"StatusEffects.TDO_WarpDancerMoveSpeed_MK5";
+    case 7: return t"StatusEffects.TDO_WarpDancerMoveSpeed_MK5Plus";
+    case 8: return t"StatusEffects.TDO_WarpDancerMoveSpeed_MK5PlusPlus";
   }
   return TDBID.None();
 }
@@ -97,6 +85,8 @@ public func TDO_WarpDancer_RemoveMoveSpeed(player: ref<PlayerPuppet>) -> Void {
   if !IsDefined(player) {
     return;
   }
+  StatusEffectHelper.RemoveStatusEffect(player, t"StatusEffects.TDO_WarpDancerMoveSpeed_Uncommon");
+  StatusEffectHelper.RemoveStatusEffect(player, t"StatusEffects.TDO_WarpDancerMoveSpeed_UncommonPlus");
   StatusEffectHelper.RemoveStatusEffect(player, t"StatusEffects.TDO_WarpDancerMoveSpeed_MK3");
   StatusEffectHelper.RemoveStatusEffect(player, t"StatusEffects.TDO_WarpDancerMoveSpeed_MK3Plus");
   StatusEffectHelper.RemoveStatusEffect(player, t"StatusEffects.TDO_WarpDancerMoveSpeed_MK4");

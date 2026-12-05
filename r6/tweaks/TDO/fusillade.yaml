@@ -287,7 +287,7 @@ Vendors.wat_lch_ripperdoc_01.itemStock:
 
 Items.TDO_FusilladePlus:
   $base: Items.TDO_Fusillade
-  nextUpgradeItem: None
+  nextUpgradeItem: Items.TDO_FusilladeEpic
   quality: Quality.RarePlus
   OnEquip:
     - Items.TDO_FusilladePlus_ActiveUI
@@ -322,7 +322,7 @@ Items.TDO_FusilladePlus_ActiveUI_Data:
     - 25
     - 25
     - 50
-    - 2.5
+    - 3
     - 10
   intValues: []
   nameValues: []
@@ -330,7 +330,7 @@ Items.TDO_FusilladePlus_ActiveUI_Data:
 
 Items.TDO_FusilladePlus_Duration:
   $type: gamedataConstantStatModifier_Record
-  value: 2.5
+  value: 3
   modifierType: Additive
   statType: BaseStats.TimeDilationSandevistanDuration
 
@@ -356,3 +356,260 @@ Attunements.TDO_Fusillade_UI:
   nameValues: []
   stats:
     - BaseStats.AttunementHelper
+
+Items.TDO_FusilladeUncommon:
+  $base: Items.TDO_Fusillade
+  nextUpgradeItem: Items.TDO_FusilladeUncommonPlus
+  quality: Quality.Uncommon
+  variants:
+    - Variants.Humanity20Cost
+  OnEquip:
+    - Items.TDO_FusilladeUncommon_ActiveUI
+    - Items.TDO_FusilladeUncommon_ActiveEffectors
+    - Attunements.TDO_Fusillade
+  statModifiers:
+    - Items.TDO_Fusillade_Iconic
+    - Items.TDO_Fusillade_HasSandy
+    - Items.TDO_FusilladeUncommon_Duration
+    - Items.TDO_FusilladeUncommon_TimeScale
+    - Items.TDO_FusilladeUncommon_Recharge
+    - Items.TDO_Fusillade_CooldownBase
+    - Items.TDO_Fusillade_EnterCost
+
+Items.TDO_FusilladeUncommonPlus:
+  $base: Items.TDO_Fusillade
+  nextUpgradeItem: Items.TDO_Fusillade
+  quality: Quality.UncommonPlus
+  variants:
+    - Variants.Humanity20Cost
+  OnEquip:
+    - Items.TDO_FusilladeUncommonPlus_ActiveUI
+    - Items.TDO_FusilladeUncommonPlus_ActiveEffectors
+    - Attunements.TDO_Fusillade
+  statModifiers:
+    - Items.TDO_Fusillade_Iconic
+    - Items.TDO_Fusillade_HasSandy
+    - Items.TDO_FusilladeUncommonPlus_Duration
+    - Items.TDO_FusilladeUncommonPlus_TimeScale
+    - Items.TDO_FusilladeUncommonPlus_Recharge
+    - Items.TDO_Fusillade_CooldownBase
+    - Items.TDO_Fusillade_EnterCost
+
+Items.TDO_FusilladeEpic:
+  $base: Items.TDO_Fusillade
+  nextUpgradeItem: Items.TDO_FusilladeEpicPlus
+  quality: Quality.Epic
+  variants:
+    - Variants.Humanity30Cost
+  OnEquip:
+    - Items.TDO_FusilladeEpic_ActiveUI
+    - Items.TDO_FusilladeEpic_ActiveEffectors
+    - Attunements.TDO_Fusillade
+  statModifiers:
+    - Items.TDO_Fusillade_Iconic
+    - Items.TDO_Fusillade_HasSandy
+    - Items.TDO_FusilladeEpic_Duration
+    - Items.TDO_FusilladeEpic_TimeScale
+    - Items.TDO_FusilladeEpic_Recharge
+    - Items.TDO_Fusillade_CooldownBase
+    - Items.TDO_Fusillade_EnterCost
+
+Items.TDO_FusilladeEpicPlus:
+  $base: Items.TDO_Fusillade
+  nextUpgradeItem: Items.TDO_FusilladeLegendary
+  quality: Quality.EpicPlus
+  variants:
+    - Variants.Humanity30Cost
+  OnEquip:
+    - Items.TDO_FusilladeEpicPlus_ActiveUI
+    - Items.TDO_FusilladeEpicPlus_ActiveEffectors
+    - Attunements.TDO_Fusillade
+  statModifiers:
+    - Items.TDO_Fusillade_Iconic
+    - Items.TDO_Fusillade_HasSandy
+    - Items.TDO_FusilladeEpicPlus_Duration
+    - Items.TDO_FusilladeEpicPlus_TimeScale
+    - Items.TDO_FusilladeEpicPlus_Recharge
+    - Items.TDO_Fusillade_CooldownBase
+    - Items.TDO_Fusillade_EnterCost
+
+Items.TDO_FusilladeLegendary:
+  $base: Items.TDO_Fusillade
+  nextUpgradeItem: Items.TDO_FusilladeLegendaryPlus
+  quality: Quality.Legendary
+  variants:
+    - Variants.Humanity30Cost
+  OnEquip:
+    - Items.TDO_FusilladeLegendary_ActiveUI
+    - Items.TDO_FusilladeLegendary_ActiveEffectors
+    - Attunements.TDO_Fusillade
+  statModifiers:
+    - Items.TDO_Fusillade_Iconic
+    - Items.TDO_Fusillade_HasSandy
+    - Items.TDO_FusilladeLegendary_Duration
+    - Items.TDO_FusilladeLegendary_TimeScale
+    - Items.TDO_FusilladeLegendary_Recharge
+    - Items.TDO_Fusillade_CooldownBase
+    - Items.TDO_Fusillade_EnterCost
+
+Items.TDO_FusilladeLegendaryPlus:
+  $base: Items.TDO_Fusillade
+  nextUpgradeItem: Items.TDO_FusilladeLegendaryPlusPlus
+  quality: Quality.LegendaryPlus
+  variants:
+    - Variants.Humanity30Cost
+  OnEquip:
+    - Items.TDO_FusilladeLegendaryPlus_ActiveUI
+    - Items.TDO_FusilladeLegendaryPlus_ActiveEffectors
+    - Attunements.TDO_Fusillade
+  statModifiers:
+    - Items.TDO_Fusillade_Iconic
+    - Items.TDO_Fusillade_HasSandy
+    - Items.TDO_FusilladeLegendaryPlus_Duration
+    - Items.TDO_FusilladeLegendaryPlus_TimeScale
+    - Items.TDO_FusilladeLegendaryPlus_Recharge
+    - Items.TDO_Fusillade_CooldownBase
+    - Items.TDO_Fusillade_EnterCost
+
+Items.TDO_FusilladeLegendaryPlusPlus:
+  $base: Items.TDO_Fusillade
+  nextUpgradeItem: None
+  quality: Quality.LegendaryPlusPlus
+  variants:
+    - Variants.Humanity30Cost
+  OnEquip:
+    - Items.TDO_FusilladeLegendaryPlusPlus_ActiveUI
+    - Items.TDO_FusilladeLegendaryPlusPlus_ActiveEffectors
+    - Attunements.TDO_Fusillade
+  statModifiers:
+    - Items.TDO_Fusillade_Iconic
+    - Items.TDO_Fusillade_HasSandy
+    - Items.TDO_FusilladeLegendaryPlusPlus_Duration
+    - Items.TDO_FusilladeLegendaryPlusPlus_TimeScale
+    - Items.TDO_FusilladeLegendaryPlusPlus_Recharge
+    - Items.TDO_Fusillade_CooldownBase
+    - Items.TDO_Fusillade_EnterCost
+
+Items.TDO_Fusillade$(quality)_ActiveUI:
+  $instances:
+    - { quality: Uncommon }
+    - { quality: UncommonPlus }
+    - { quality: Epic }
+    - { quality: EpicPlus }
+    - { quality: Legendary }
+    - { quality: LegendaryPlus }
+    - { quality: LegendaryPlusPlus }
+  $base: Items.TDO_Fusillade_ActiveUI
+  UIData: Items.TDO_Fusillade$(quality)_ActiveUI_Data
+
+Items.TDO_Fusillade$(quality)_ActiveUI_Data:
+  $instances:
+    - { quality: Uncommon, slow: 62.5, fireRate: 2.25, ramp: 16.66666667, rampStep: 20.833333, recoil: 60, duration: 1.66666667, cooldown: 18 }
+    - { quality: UncommonPlus, slow: 68.18181818, fireRate: 2.36363636, ramp: 18.18181818, rampStep: 22.727273, recoil: 55, duration: 1.81818182, cooldown: 16.5 }
+    - { quality: Epic, slow: 82.5, fireRate: 2.65, ramp: 27.5, rampStep: 27.5, recoil: 45.454545, duration: 3.3, cooldown: 9.09090909 }
+    - { quality: EpicPlus, slow: 90, fireRate: 2.8, ramp: 30, rampStep: 30, recoil: 41.666667, duration: 3.6, cooldown: 8.33333333 }
+    - { quality: Legendary, slow: 97.5, fireRate: 2.95, ramp: 32.5, rampStep: 32.5, recoil: 38.461538, duration: 3.9, cooldown: 7.69230769 }
+    - { quality: LegendaryPlus, slow: 99, fireRate: 3.1, ramp: 35, rampStep: 35, recoil: 35.714286, duration: 4.2, cooldown: 7.14285714 }
+    - { quality: LegendaryPlusPlus, slow: 99, fireRate: 3.25, ramp: 37.5, rampStep: 37.5, recoil: 33.333333, duration: 4.5, cooldown: 6.66666667 }
+  $base: Items.TDO_Fusillade_ActiveUI_Data
+  floatValues: [$(slow), $(fireRate), $(ramp), $(rampStep), $(recoil), $(duration), $(cooldown)]
+
+Items.TDO_Fusillade$(quality)_Duration:
+  $instances:
+    - { quality: Uncommon, duration: 1.66666667 }
+    - { quality: UncommonPlus, duration: 1.81818182 }
+    - { quality: Epic, duration: 3.3 }
+    - { quality: EpicPlus, duration: 3.6 }
+    - { quality: Legendary, duration: 3.9 }
+    - { quality: LegendaryPlus, duration: 4.2 }
+    - { quality: LegendaryPlusPlus, duration: 4.5 }
+  $base: Items.TDO_Fusillade_Duration
+  value: $(duration)
+
+Items.TDO_Fusillade$(quality)_TimeScale:
+  $instances:
+    - { quality: Uncommon, timeScale: 0.375 }
+    - { quality: UncommonPlus, timeScale: 0.31818182 }
+    - { quality: Epic, timeScale: 0.175 }
+    - { quality: EpicPlus, timeScale: 0.1 }
+    - { quality: Legendary, timeScale: 0.025 }
+    - { quality: LegendaryPlus, timeScale: 0.01 }
+    - { quality: LegendaryPlusPlus, timeScale: 0.01 }
+  $base: Items.TDO_Fusillade_TimeScale
+  value: $(timeScale)
+
+Items.TDO_Fusillade$(quality)_Recharge:
+  $instances:
+    - { quality: Uncommon, cooldown: 18 }
+    - { quality: UncommonPlus, cooldown: 16.5 }
+    - { quality: Epic, cooldown: 9.09090909 }
+    - { quality: EpicPlus, cooldown: 8.33333333 }
+    - { quality: Legendary, cooldown: 7.69230769 }
+    - { quality: LegendaryPlus, cooldown: 7.14285714 }
+    - { quality: LegendaryPlusPlus, cooldown: 6.66666667 }
+  $base: Items.TDO_Fusillade_Recharge
+  value: $(cooldown)
+
+Items.TDO_Fusillade$(quality)_ActiveEffectors:
+  $instances:
+    - { quality: Uncommon }
+    - { quality: UncommonPlus }
+    - { quality: Epic }
+    - { quality: EpicPlus }
+    - { quality: Legendary }
+    - { quality: LegendaryPlus }
+    - { quality: LegendaryPlusPlus }
+  $base: Items.TDO_Fusillade_ActiveEffectors
+  effectors:
+    - Items.TDO_Fusillade_SuppressEffector
+    - Items.TDO_Fusillade$(quality)_RecoilEffector
+
+Items.TDO_Fusillade$(quality)_RecoilEffector:
+  $instances:
+    - { quality: Uncommon }
+    - { quality: UncommonPlus }
+    - { quality: Epic }
+    - { quality: EpicPlus }
+    - { quality: Legendary }
+    - { quality: LegendaryPlus }
+    - { quality: LegendaryPlusPlus }
+  $base: Items.TDO_Fusillade_RecoilEffector
+  statGroup: Items.TDO_Fusillade$(quality)_RecoilStatGroup
+
+Items.TDO_Fusillade$(quality)_RecoilStatGroup:
+  $instances:
+    - { quality: Uncommon }
+    - { quality: UncommonPlus }
+    - { quality: Epic }
+    - { quality: EpicPlus }
+    - { quality: Legendary }
+    - { quality: LegendaryPlus }
+    - { quality: LegendaryPlusPlus }
+  $base: Items.TDO_Fusillade_RecoilStatGroup
+  statModifiers:
+    - Items.TDO_Fusillade$(quality)_RecoilKickMin
+    - Items.TDO_Fusillade$(quality)_RecoilKickMax
+
+Items.TDO_Fusillade$(quality)_RecoilKickMin:
+  $instances:
+    - { quality: Uncommon, recoilAmount: 0.6 }
+    - { quality: UncommonPlus, recoilAmount: 0.55 }
+    - { quality: Epic, recoilAmount: 0.45454545 }
+    - { quality: EpicPlus, recoilAmount: 0.41666667 }
+    - { quality: Legendary, recoilAmount: 0.38461538 }
+    - { quality: LegendaryPlus, recoilAmount: 0.35714286 }
+    - { quality: LegendaryPlusPlus, recoilAmount: 0.33333333 }
+  $base: Items.TDO_Fusillade_RecoilKickMin
+  value: $(recoilAmount)
+
+Items.TDO_Fusillade$(quality)_RecoilKickMax:
+  $instances:
+    - { quality: Uncommon, recoilAmount: 0.6 }
+    - { quality: UncommonPlus, recoilAmount: 0.55 }
+    - { quality: Epic, recoilAmount: 0.45454545 }
+    - { quality: EpicPlus, recoilAmount: 0.41666667 }
+    - { quality: Legendary, recoilAmount: 0.38461538 }
+    - { quality: LegendaryPlus, recoilAmount: 0.35714286 }
+    - { quality: LegendaryPlusPlus, recoilAmount: 0.33333333 }
+  $base: Items.TDO_Fusillade_RecoilKickMax
+  value: $(recoilAmount)

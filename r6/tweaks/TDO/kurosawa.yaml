@@ -283,7 +283,7 @@ Vendors.wbr_jpn_ripperdoc_01.itemStock:
 
 Items.TDO_KurosawaPlus:
   $base: Items.TDO_Kurosawa
-  nextUpgradeItem: None
+  nextUpgradeItem: Items.TDO_KurosawaLegendary
   quality: Quality.EpicPlus
   OnEquip:
     - Items.TDO_KurosawaPlus_ActiveUI
@@ -511,3 +511,230 @@ StatusEffects.TDO_KurosawaMark_MaxMod:
   modifierType: Additive
   statType: BaseStats.MaxStacks
   value: 99
+
+Items.TDO_KurosawaUncommon:
+  $base: Items.TDO_Kurosawa
+  nextUpgradeItem: Items.TDO_KurosawaUncommonPlus
+  quality: Quality.Uncommon
+  variants:
+    - Variants.Humanity20Cost
+  OnEquip:
+    - Items.TDO_KurosawaUncommon_ActiveUI
+    - Items.TDO_KurosawaUncommon_ActiveEffectors
+    - Attunements.TDO_Kurosawa_Body
+  statModifiers:
+    - Items.TDO_Kurosawa_Iconic
+    - Items.TDO_Kurosawa_HasSandy
+    - Items.TDO_Kurosawa_Duration
+    - Items.TDO_Kurosawa_TimeScale
+    - Items.TDO_KurosawaUncommon_Recharge
+    - Items.TDO_Kurosawa_CooldownBase
+    - Items.TDO_Kurosawa_EnterCost
+
+Items.TDO_KurosawaUncommonPlus:
+  $base: Items.TDO_Kurosawa
+  nextUpgradeItem: Items.TDO_KurosawaRare
+  quality: Quality.UncommonPlus
+  variants:
+    - Variants.Humanity20Cost
+  OnEquip:
+    - Items.TDO_KurosawaUncommonPlus_ActiveUI
+    - Items.TDO_KurosawaUncommonPlus_ActiveEffectors
+    - Attunements.TDO_Kurosawa_Body
+  statModifiers:
+    - Items.TDO_Kurosawa_Iconic
+    - Items.TDO_Kurosawa_HasSandy
+    - Items.TDO_Kurosawa_Duration
+    - Items.TDO_Kurosawa_TimeScale
+    - Items.TDO_KurosawaUncommonPlus_Recharge
+    - Items.TDO_Kurosawa_CooldownBase
+    - Items.TDO_Kurosawa_EnterCost
+
+Items.TDO_KurosawaRare:
+  $base: Items.TDO_Kurosawa
+  nextUpgradeItem: Items.TDO_KurosawaRarePlus
+  quality: Quality.Rare
+  variants:
+    - Variants.Humanity25Cost
+  OnEquip:
+    - Items.TDO_KurosawaRare_ActiveUI
+    - Items.TDO_KurosawaRare_ActiveEffectors
+    - Attunements.TDO_Kurosawa_Body
+  statModifiers:
+    - Items.TDO_Kurosawa_Iconic
+    - Items.TDO_Kurosawa_HasSandy
+    - Items.TDO_Kurosawa_Duration
+    - Items.TDO_Kurosawa_TimeScale
+    - Items.TDO_KurosawaRare_Recharge
+    - Items.TDO_Kurosawa_CooldownBase
+    - Items.TDO_Kurosawa_EnterCost
+
+Items.TDO_KurosawaRarePlus:
+  $base: Items.TDO_Kurosawa
+  nextUpgradeItem: Items.TDO_Kurosawa
+  quality: Quality.RarePlus
+  variants:
+    - Variants.Humanity25Cost
+  OnEquip:
+    - Items.TDO_KurosawaRarePlus_ActiveUI
+    - Items.TDO_KurosawaRarePlus_ActiveEffectors
+    - Attunements.TDO_Kurosawa_Body
+  statModifiers:
+    - Items.TDO_Kurosawa_Iconic
+    - Items.TDO_Kurosawa_HasSandy
+    - Items.TDO_Kurosawa_Duration
+    - Items.TDO_Kurosawa_TimeScale
+    - Items.TDO_KurosawaRarePlus_Recharge
+    - Items.TDO_Kurosawa_CooldownBase
+    - Items.TDO_Kurosawa_EnterCost
+
+Items.TDO_KurosawaLegendary:
+  $base: Items.TDO_Kurosawa
+  nextUpgradeItem: Items.TDO_KurosawaLegendaryPlus
+  quality: Quality.Legendary
+  variants:
+    - Variants.Humanity30Cost
+  OnEquip:
+    - Items.TDO_KurosawaLegendary_ActiveUI
+    - Items.TDO_KurosawaLegendary_ActiveEffectors
+    - Attunements.TDO_Kurosawa_Body
+  statModifiers:
+    - Items.TDO_Kurosawa_Iconic
+    - Items.TDO_Kurosawa_HasSandy
+    - Items.TDO_Kurosawa_Duration
+    - Items.TDO_Kurosawa_TimeScale
+    - Items.TDO_KurosawaLegendary_Recharge
+    - Items.TDO_Kurosawa_CooldownBase
+    - Items.TDO_Kurosawa_EnterCost
+
+Items.TDO_KurosawaLegendaryPlus:
+  $base: Items.TDO_Kurosawa
+  nextUpgradeItem: Items.TDO_KurosawaLegendaryPlusPlus
+  quality: Quality.LegendaryPlus
+  variants:
+    - Variants.Humanity30Cost
+  OnEquip:
+    - Items.TDO_KurosawaLegendaryPlus_ActiveUI
+    - Items.TDO_KurosawaLegendaryPlus_ActiveEffectors
+    - Attunements.TDO_Kurosawa_Body
+  statModifiers:
+    - Items.TDO_Kurosawa_Iconic
+    - Items.TDO_Kurosawa_HasSandy
+    - Items.TDO_Kurosawa_Duration
+    - Items.TDO_Kurosawa_TimeScale
+    - Items.TDO_KurosawaLegendaryPlus_Recharge
+    - Items.TDO_Kurosawa_CooldownBase
+    - Items.TDO_Kurosawa_EnterCost
+
+Items.TDO_KurosawaLegendaryPlusPlus:
+  $base: Items.TDO_Kurosawa
+  nextUpgradeItem: None
+  quality: Quality.LegendaryPlusPlus
+  variants:
+    - Variants.Humanity30Cost
+  OnEquip:
+    - Items.TDO_KurosawaLegendaryPlusPlus_ActiveUI
+    - Items.TDO_KurosawaLegendaryPlusPlus_ActiveEffectors
+    - Attunements.TDO_Kurosawa_Body
+  statModifiers:
+    - Items.TDO_Kurosawa_Iconic
+    - Items.TDO_Kurosawa_HasSandy
+    - Items.TDO_Kurosawa_Duration
+    - Items.TDO_Kurosawa_TimeScale
+    - Items.TDO_KurosawaLegendaryPlusPlus_Recharge
+    - Items.TDO_Kurosawa_CooldownBase
+    - Items.TDO_Kurosawa_EnterCost
+
+Items.TDO_Kurosawa$(quality)_ActiveUI:
+  $instances:
+    - { quality: Uncommon }
+    - { quality: UncommonPlus }
+    - { quality: Rare }
+    - { quality: RarePlus }
+    - { quality: Legendary }
+    - { quality: LegendaryPlus }
+    - { quality: LegendaryPlusPlus }
+  $base: Items.TDO_Kurosawa_ActiveUI
+  UIData: Items.TDO_Kurosawa$(quality)_ActiveUI_Data
+
+Items.TDO_Kurosawa$(quality)_ActiveUI_Data:
+  $instances:
+    - { quality: Uncommon, slow: 64.28571429, reduction: 10.71428571, heal: 3.57142857, duration: 5.71428571, cooldown: 49 }
+    - { quality: UncommonPlus, slow: 69.23076923, reduction: 11.53846154, heal: 3.84615385, duration: 6.15384615, cooldown: 45.5 }
+    - { quality: Rare, slow: 75, reduction: 12.5, heal: 4.16666667, duration: 6.66666667, cooldown: 42 }
+    - { quality: RarePlus, slow: 81.81818182, reduction: 13.63636364, heal: 4.54545455, duration: 7.27272727, cooldown: 38.5 }
+    - { quality: Legendary, slow: 99, reduction: 22, heal: 11, duration: 8.8, cooldown: 31.81818182 }
+    - { quality: LegendaryPlus, slow: 99, reduction: 24, heal: 12, duration: 9.6, cooldown: 29.16666667 }
+    - { quality: LegendaryPlusPlus, slow: 99, reduction: 26, heal: 13, duration: 10.4, cooldown: 26.92307692 }
+  $base: Items.TDO_Kurosawa_ActiveUI_Data
+  floatValues: [$(slow), $(reduction), $(heal), $(duration), $(cooldown)]
+
+Items.TDO_Kurosawa$(quality)_Recharge:
+  $instances:
+    - { quality: Uncommon, cooldown: 49 }
+    - { quality: UncommonPlus, cooldown: 45.5 }
+    - { quality: Rare, cooldown: 42 }
+    - { quality: RarePlus, cooldown: 38.5 }
+    - { quality: Legendary, cooldown: 31.81818182 }
+    - { quality: LegendaryPlus, cooldown: 29.16666667 }
+    - { quality: LegendaryPlusPlus, cooldown: 26.92307692 }
+  $base: Items.TDO_Kurosawa_Recharge
+  value: $(cooldown)
+
+Items.TDO_Kurosawa$(quality)_ActiveEffectors:
+  $instances:
+    - { quality: Uncommon }
+    - { quality: UncommonPlus }
+    - { quality: Rare }
+    - { quality: RarePlus }
+    - { quality: Legendary }
+    - { quality: LegendaryPlus }
+    - { quality: LegendaryPlusPlus }
+  $base: Items.TDO_Kurosawa_ActiveEffectors
+  effectors:
+    - Items.TDO_Kurosawa$(quality)_CritEffector
+
+Items.TDO_Kurosawa$(quality)_CritEffector:
+  $instances:
+    - { quality: Uncommon }
+    - { quality: UncommonPlus }
+    - { quality: Rare }
+    - { quality: RarePlus }
+    - { quality: Legendary }
+    - { quality: LegendaryPlus }
+    - { quality: LegendaryPlusPlus }
+  $base: Items.TDO_Kurosawa_CritEffector
+  statGroup: Items.TDO_Kurosawa$(quality)_CritStatGroup
+
+Items.TDO_Kurosawa$(quality)_CritStatGroup:
+  $instances:
+    - { quality: Uncommon }
+    - { quality: UncommonPlus }
+    - { quality: Rare }
+    - { quality: RarePlus }
+    - { quality: Legendary }
+    - { quality: LegendaryPlus }
+    - { quality: LegendaryPlusPlus }
+  $base: Items.TDO_Kurosawa_CritStatGroup
+  statModifiers:
+    - Items.TDO_Kurosawa$(quality)_DamageReduction
+    - Items.TDO_Kurosawa_FinisherUnlockReflex
+    - Items.TDO_Kurosawa_FinisherUnlockBlunt
+    - Items.TDO_Kurosawa_FinisherUnlockMonowire
+    - Items.TDO_Kurosawa_FinisherThreshold
+    - Items.TDO_Kurosawa_FinisherHealthReflex
+    - Items.TDO_Kurosawa_FinisherHealthBlunt
+    - Items.TDO_Kurosawa_FinisherHealthMonowire
+    - Items.TDO_Kurosawa_FinisherThresholdBlunt
+
+Items.TDO_Kurosawa$(quality)_DamageReduction:
+  $instances:
+    - { quality: Uncommon, reduction: 10.71428571 }
+    - { quality: UncommonPlus, reduction: 11.53846154 }
+    - { quality: Rare, reduction: 12.5 }
+    - { quality: RarePlus, reduction: 13.63636364 }
+    - { quality: Legendary, reduction: 22 }
+    - { quality: LegendaryPlus, reduction: 24 }
+    - { quality: LegendaryPlusPlus, reduction: 26 }
+  $base: Items.TDO_Kurosawa_DamageReduction
+  value: $(reduction)

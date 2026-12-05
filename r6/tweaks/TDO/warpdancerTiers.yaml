@@ -1,0 +1,134 @@
+Items.TDO_WarpDancerUncommon:
+  $base: Items.AdvancedSandevistanC3MK3
+  quality: Quality.Uncommon
+  nextUpgradeItem: Items.TDO_WarpDancerUncommonPlus
+  upgradeCostMult: 1.5
+  variants:
+    - Variants.Humanity12Cost
+  OnEquip:
+    - !remove Items.AdvancedSandevistanC3MK3_inline7
+    - !append-once Items.TDO_WarpDancerUncommon_VanillaCard
+  statModifiers:
+    - !remove Items.AdvancedSandevistanC3MK3_inline1
+    - !remove Items.AdvancedSandevistanC3MK3_inline2
+    - !remove Items.AdvancedSandevistanC3MK3_inline3
+    - !append-once Items.TDO_WarpDancerUncommon_Duration
+    - !append-once Items.TDO_WarpDancerUncommon_TimeScale
+    - !append-once Items.TDO_WarpDancerUncommon_Recharge
+
+Items.TDO_WarpDancerUncommonPlus:
+  $base: Items.AdvancedSandevistanC3MK3
+  quality: Quality.UncommonPlus
+  nextUpgradeItem: Items.AdvancedSandevistanC3MK3
+  upgradeCostMult: 1.5
+  variants:
+    - Variants.Humanity12Cost
+  OnEquip:
+    - !remove Items.AdvancedSandevistanC3MK3_inline7
+    - !append-once Items.TDO_WarpDancerUncommonPlus_VanillaCard
+  statModifiers:
+    - !remove Items.AdvancedSandevistanC3MK3_inline1
+    - !remove Items.AdvancedSandevistanC3MK3_inline2
+    - !remove Items.AdvancedSandevistanC3MK3_inline3
+    - !append-once Items.TDO_WarpDancerUncommonPlus_Duration
+    - !append-once Items.TDO_WarpDancerUncommonPlus_TimeScale
+    - !append-once Items.TDO_WarpDancerUncommonPlus_Recharge
+
+Items.$(item)_Duration:
+  $instances:
+    - { item: TDO_WarpDancerUncommon, value: 7.04 }
+    - { item: TDO_WarpDancerUncommonPlus, value: 7.92 }
+  $type: gamedataConstantStatModifier_Record
+  modifierType: Additive
+  statType: BaseStats.TimeDilationSandevistanDuration
+  value: $(value)
+
+Items.$(item)_TimeScale:
+  $instances:
+    - { item: TDO_WarpDancerUncommon, value: 0.84 }
+    - { item: TDO_WarpDancerUncommonPlus, value: 0.82 }
+  $type: gamedataConstantStatModifier_Record
+  modifierType: Additive
+  statType: BaseStats.TimeDilationSandevistanTimeScale
+  value: $(value)
+
+Items.$(item)_Recharge:
+  $instances:
+    - { item: TDO_WarpDancerUncommon, value: 84.0 }
+    - { item: TDO_WarpDancerUncommonPlus, value: 77.0 }
+  $type: gamedataConstantStatModifier_Record
+  modifierType: Additive
+  statType: BaseStats.TimeDilationSandevistanRechargeDuration
+  value: $(value)
+
+StatusEffects.TDO_WarpDancerMoveSpeed_Uncommon_Mod:
+  $base: StatusEffects.TDO_WarpDancerMoveSpeed_MK3_Mod
+  value: 1.04
+
+StatusEffects.TDO_WarpDancerMoveSpeed_Uncommon_Pkg:
+  $base: StatusEffects.TDO_WarpDancerMoveSpeed_MK3_Pkg
+  stats:
+    - StatusEffects.TDO_WarpDancerMoveSpeed_Uncommon_Mod
+    - StatusEffects.TDO_WarpDancerStunImmunity_Mod
+    - StatusEffects.TDO_WarpDancerKnockdownImmunity_Mod
+
+StatusEffects.TDO_WarpDancerMoveSpeed_Uncommon:
+  $base: StatusEffects.TDO_WarpDancerMoveSpeed_MK3
+  packages:
+    - StatusEffects.TDO_WarpDancerMoveSpeed_Uncommon_Pkg
+
+StatusEffects.TDO_WarpDancerMoveSpeed_UncommonPlus_Mod:
+  $base: StatusEffects.TDO_WarpDancerMoveSpeed_MK3_Mod
+  value: 1.045
+
+StatusEffects.TDO_WarpDancerMoveSpeed_UncommonPlus_Pkg:
+  $base: StatusEffects.TDO_WarpDancerMoveSpeed_MK3_Pkg
+  stats:
+    - StatusEffects.TDO_WarpDancerMoveSpeed_UncommonPlus_Mod
+    - StatusEffects.TDO_WarpDancerStunImmunity_Mod
+    - StatusEffects.TDO_WarpDancerKnockdownImmunity_Mod
+
+StatusEffects.TDO_WarpDancerMoveSpeed_UncommonPlus:
+  $base: StatusEffects.TDO_WarpDancerMoveSpeed_MK3
+  packages:
+    - StatusEffects.TDO_WarpDancerMoveSpeed_UncommonPlus_Pkg
+
+Items.TDO_WarpDancer_ActiveCard:
+  $type: gamedataGameplayLogicPackage_Record
+  UIData:
+    $base: Attunements.TDO_WarpDancerLoc
+    floatValues: [79.2, 0.0, 0.0, 0.0, 4.0, 4.0, 0.0, 96.0, 3.0]
+
+Items.$(item)_VanillaCard:
+  $instances:
+    - { item: TDO_WarpDancerUncommon, slow: 16.0, duration: 7.04 }
+    - { item: TDO_WarpDancerUncommonPlus, slow: 18.0, duration: 7.92 }
+  $type: gamedataGameplayLogicPackage_Record
+  UIData:
+    $type: gamedataGameplayLogicPackageUIData_Record
+    localizedDescription: LocKey#92123
+    floatValues: [$(slow), 14.0, 7.0, 30.0, $(duration)]
+
+Items.$(item)_Attunement:
+  $instances:
+    - { item: TDO_WarpDancerUncommon, duration: 0.04, cooldown: 0.0132, rechargePct: 1.32 }
+    - { item: TDO_WarpDancerUncommonPlus, duration: 0.045, cooldown: 0.01485, rechargePct: 1.485 }
+  $base: Attunements.TDO_WarpDancer
+  UIData:
+    $base: Attunements.TDO_WarpDancer_UI
+    floatValues: [$(duration), 0.0, $(rechargePct), 0.0]
+  stats:
+    - $type: CombinedStatModifier
+      opSymbol: '*'
+      refObject: Self
+      refStat: BaseStats.Cool
+      value: $(duration)
+      modifierType: Additive
+      statType: BaseStats.TimeDilationSandevistanDuration
+    - $type: CombinedStatModifier
+      opSymbol: '*'
+      refObject: Self
+      refStat: BaseStats.Cool
+      value: $(cooldown)
+      modifierType: Additive
+      statType: BaseStats.TimeDilationSandevistanCooldownReduction

@@ -216,7 +216,7 @@ Items.TDO_Quantum_Recharge:
 
 Items.TDO_QuantumPlus_Recharge:
   $type: gamedataConstantStatModifier_Record
-  value: 12.5
+  value: 13
   modifierType: Additive
   statType: BaseStats.TimeDilationSandevistanRechargeDuration
 
@@ -477,7 +477,7 @@ Items.TDO_QuantumAdvancedPlus_Recharge:
 
 Items.TDO_QuantumAdvancedPlusPlus_Recharge:
   $type: gamedataConstantStatModifier_Record
-  value: 7.0
+  value: 7
   modifierType: Additive
   statType: BaseStats.TimeDilationSandevistanRechargeDuration
 
@@ -508,7 +508,7 @@ Vendors.cz_monument_ripperdoc_farida.itemStock:
 
 Items.TDO_QuantumPlus:
   $base: Items.TDO_Quantum
-  nextUpgradeItem: None
+  nextUpgradeItem: Items.TDO_QuantumLegendary
   quality: Quality.EpicPlus
   statModifiers:
     - Items.TDO_Quantum_Iconic
@@ -740,3 +740,234 @@ Attunements.TDO_QuantumAdvanced_UI:
   stats:
     - BaseStats.AttunementHelper
 
+Items.TDO_QuantumUncommon:
+  $base: Items.TDO_Quantum
+  nextUpgradeItem: Items.TDO_QuantumUncommonPlus
+  quality: Quality.Uncommon
+  variants:
+    - Variants.Humanity20Cost
+  OnEquip:
+    - Items.TDO_QuantumUncommon_ActiveUI
+    - Items.TDO_QuantumUncommon_ActiveEffectors
+    - Attunements.TDO_Quantum
+  statModifiers:
+    - Items.TDO_Quantum_Iconic
+    - Items.TDO_Quantum_HasSandy
+    - Items.TDO_Quantum_Duration
+    - Items.TDO_Quantum_TimeScale
+    - Items.TDO_QuantumUncommon_Recharge
+    - Items.TDO_Quantum_CooldownBase
+    - Items.TDO_Quantum_EnterCost
+
+Items.TDO_QuantumUncommonPlus:
+  $base: Items.TDO_Quantum
+  nextUpgradeItem: Items.TDO_QuantumRare
+  quality: Quality.UncommonPlus
+  variants:
+    - Variants.Humanity20Cost
+  OnEquip:
+    - Items.TDO_QuantumUncommonPlus_ActiveUI
+    - Items.TDO_QuantumUncommonPlus_ActiveEffectors
+    - Attunements.TDO_Quantum
+  statModifiers:
+    - Items.TDO_Quantum_Iconic
+    - Items.TDO_Quantum_HasSandy
+    - Items.TDO_Quantum_Duration
+    - Items.TDO_Quantum_TimeScale
+    - Items.TDO_QuantumUncommonPlus_Recharge
+    - Items.TDO_Quantum_CooldownBase
+    - Items.TDO_Quantum_EnterCost
+
+Items.TDO_QuantumRare:
+  $base: Items.TDO_Quantum
+  nextUpgradeItem: Items.TDO_QuantumRarePlus
+  quality: Quality.Rare
+  variants:
+    - Variants.Humanity25Cost
+  OnEquip:
+    - Items.TDO_QuantumRare_ActiveUI
+    - Items.TDO_QuantumRare_ActiveEffectors
+    - Attunements.TDO_Quantum
+  statModifiers:
+    - Items.TDO_Quantum_Iconic
+    - Items.TDO_Quantum_HasSandy
+    - Items.TDO_Quantum_Duration
+    - Items.TDO_Quantum_TimeScale
+    - Items.TDO_QuantumRare_Recharge
+    - Items.TDO_Quantum_CooldownBase
+    - Items.TDO_Quantum_EnterCost
+
+Items.TDO_QuantumRarePlus:
+  $base: Items.TDO_Quantum
+  nextUpgradeItem: Items.TDO_Quantum
+  quality: Quality.RarePlus
+  variants:
+    - Variants.Humanity25Cost
+  OnEquip:
+    - Items.TDO_QuantumRarePlus_ActiveUI
+    - Items.TDO_QuantumRarePlus_ActiveEffectors
+    - Attunements.TDO_Quantum
+  statModifiers:
+    - Items.TDO_Quantum_Iconic
+    - Items.TDO_Quantum_HasSandy
+    - Items.TDO_Quantum_Duration
+    - Items.TDO_Quantum_TimeScale
+    - Items.TDO_QuantumRarePlus_Recharge
+    - Items.TDO_Quantum_CooldownBase
+    - Items.TDO_Quantum_EnterCost
+
+Items.TDO_QuantumLegendary:
+  $base: Items.TDO_Quantum
+  nextUpgradeItem: Items.TDO_QuantumLegendaryPlus
+  quality: Quality.Legendary
+  variants:
+    - Variants.Humanity30Cost
+  OnEquip:
+    - Items.TDO_QuantumLegendary_ActiveUI
+    - Items.TDO_QuantumLegendary_ActiveEffectors
+    - Attunements.TDO_Quantum
+  statModifiers:
+    - Items.TDO_Quantum_Iconic
+    - Items.TDO_Quantum_HasSandy
+    - Items.TDO_Quantum_Duration
+    - Items.TDO_Quantum_TimeScale
+    - Items.TDO_QuantumLegendary_Recharge
+    - Items.TDO_Quantum_CooldownBase
+    - Items.TDO_Quantum_EnterCost
+
+Items.TDO_QuantumLegendaryPlus:
+  $base: Items.TDO_Quantum
+  nextUpgradeItem: Items.TDO_QuantumLegendaryPlusPlus
+  quality: Quality.LegendaryPlus
+  variants:
+    - Variants.Humanity30Cost
+  OnEquip:
+    - Items.TDO_QuantumLegendaryPlus_ActiveUI
+    - Items.TDO_QuantumLegendaryPlus_ActiveEffectors
+    - Attunements.TDO_Quantum
+  statModifiers:
+    - Items.TDO_Quantum_Iconic
+    - Items.TDO_Quantum_HasSandy
+    - Items.TDO_Quantum_Duration
+    - Items.TDO_Quantum_TimeScale
+    - Items.TDO_QuantumLegendaryPlus_Recharge
+    - Items.TDO_Quantum_CooldownBase
+    - Items.TDO_Quantum_EnterCost
+
+Items.TDO_QuantumLegendaryPlusPlus:
+  $base: Items.TDO_Quantum
+  nextUpgradeItem: None
+  quality: Quality.LegendaryPlusPlus
+  variants:
+    - Variants.Humanity30Cost
+  OnEquip:
+    - Items.TDO_QuantumLegendaryPlusPlus_ActiveUI
+    - Items.TDO_QuantumLegendaryPlusPlus_ActiveEffectors
+    - Attunements.TDO_Quantum
+  statModifiers:
+    - Items.TDO_Quantum_Iconic
+    - Items.TDO_Quantum_HasSandy
+    - Items.TDO_Quantum_Duration
+    - Items.TDO_Quantum_TimeScale
+    - Items.TDO_QuantumLegendaryPlusPlus_Recharge
+    - Items.TDO_Quantum_CooldownBase
+    - Items.TDO_Quantum_EnterCost
+
+Items.TDO_Quantum$(quality)_ActiveUI:
+  $instances:
+    - { quality: Uncommon }
+    - { quality: UncommonPlus }
+    - { quality: Rare }
+    - { quality: RarePlus }
+    - { quality: Legendary }
+    - { quality: LegendaryPlus }
+    - { quality: LegendaryPlusPlus }
+  $base: Items.TDO_Quantum_ActiveUI
+  UIData: Items.TDO_Quantum$(quality)_ActiveUI_Data
+
+Items.TDO_Quantum$(quality)_ActiveUI_Data:
+  $instances:
+    - { quality: Uncommon, range: 3.57142857, targets: 1, radius: 1.4285714, duration: 1.07142857, planning: 10, cooldown: 21, playerSlow: 99, malwareSlow: 70.71428571 }
+    - { quality: UncommonPlus, range: 3.84615385, targets: 2, radius: 1.5384615, duration: 1.15384615, planning: 10, cooldown: 19.5, playerSlow: 99, malwareSlow: 76.15384615 }
+    - { quality: Rare, range: 4.16666667, targets: 2, radius: 1.6666667, duration: 1.25, planning: 10, cooldown: 18, playerSlow: 99, malwareSlow: 82.5 }
+    - { quality: RarePlus, range: 4.54545455, targets: 2, radius: 1.8181818, duration: 1.36363636, planning: 10, cooldown: 16.5, playerSlow: 99, malwareSlow: 90.0 }
+    - { quality: Legendary, range: 6.875, targets: 3, radius: 2.2, duration: 2.0625, planning: 10, cooldown: 11.81818182, playerSlow: 99, malwareSlow: 99 }
+    - { quality: LegendaryPlus, range: 7.5, targets: 3, radius: 2.4, duration: 2.25, planning: 10, cooldown: 10.83333333, playerSlow: 99, malwareSlow: 99 }
+    - { quality: LegendaryPlusPlus, range: 8.125, targets: 4, radius: 2.6, duration: 2.4375, planning: 10, cooldown: 10, playerSlow: 99, malwareSlow: 99 }
+  $base: Items.TDO_Quantum_ActiveUI_Data
+  floatValues: [$(range), $(targets), $(radius), $(duration), $(planning), $(cooldown), $(playerSlow), $(malwareSlow)]
+
+Items.TDO_Quantum$(quality)_Recharge:
+  $instances:
+    - { quality: Uncommon, cooldown: 21 }
+    - { quality: UncommonPlus, cooldown: 19.5 }
+    - { quality: Rare, cooldown: 18 }
+    - { quality: RarePlus, cooldown: 16.5 }
+    - { quality: Legendary, cooldown: 11.81818182 }
+    - { quality: LegendaryPlus, cooldown: 10.83333333 }
+    - { quality: LegendaryPlusPlus, cooldown: 10 }
+  $base: Items.TDO_Quantum_Recharge
+  value: $(cooldown)
+
+Items.TDO_Quantum$(quality)_ActiveEffectors:
+  $instances:
+    - { quality: Uncommon }
+    - { quality: UncommonPlus }
+    - { quality: Rare }
+    - { quality: RarePlus }
+    - { quality: Legendary }
+    - { quality: LegendaryPlus }
+    - { quality: LegendaryPlusPlus }
+  $base: Items.TDO_Quantum_ActiveEffectors
+  effectors:
+    - Items.TDO_Quantum$(quality)_CritEffector
+
+Items.TDO_Quantum$(quality)_CritEffector:
+  $instances:
+    - { quality: Uncommon }
+    - { quality: UncommonPlus }
+    - { quality: Rare }
+    - { quality: RarePlus }
+    - { quality: Legendary }
+    - { quality: LegendaryPlus }
+    - { quality: LegendaryPlusPlus }
+  $base: Items.TDO_Quantum_CritEffector
+  statGroup: Items.TDO_Quantum$(quality)_CritStatGroup
+
+Items.TDO_Quantum$(quality)_CritStatGroup:
+  $instances:
+    - { quality: Uncommon }
+    - { quality: UncommonPlus }
+    - { quality: Rare }
+    - { quality: RarePlus }
+    - { quality: Legendary }
+    - { quality: LegendaryPlus }
+    - { quality: LegendaryPlusPlus }
+  $base: Items.TDO_Quantum_CritStatGroup
+  statModifiers:
+    - Items.TDO_Quantum$(quality)_CritChance
+    - Items.TDO_Quantum$(quality)_CritDamage
+
+Items.TDO_Quantum$(quality)_CritChance:
+  $instances:
+    - { quality: Uncommon, critical: 7.14285714 }
+    - { quality: UncommonPlus, critical: 7.69230769 }
+    - { quality: Rare, critical: 8.33333333 }
+    - { quality: RarePlus, critical: 9.09090909 }
+    - { quality: Legendary, critical: 11 }
+    - { quality: LegendaryPlus, critical: 12 }
+    - { quality: LegendaryPlusPlus, critical: 13 }
+  $base: Items.TDO_Quantum_CritChance
+  value: $(critical)
+
+Items.TDO_Quantum$(quality)_CritDamage:
+  $instances:
+    - { quality: Uncommon, critical: 7.14285714 }
+    - { quality: UncommonPlus, critical: 7.69230769 }
+    - { quality: Rare, critical: 8.33333333 }
+    - { quality: RarePlus, critical: 9.09090909 }
+    - { quality: Legendary, critical: 11 }
+    - { quality: LegendaryPlus, critical: 12 }
+    - { quality: LegendaryPlusPlus, critical: 13 }
+  $base: Items.TDO_Quantum_CritDamage
+  value: $(critical)

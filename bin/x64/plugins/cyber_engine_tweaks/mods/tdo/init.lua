@@ -4,6 +4,7 @@ GameSettings = require('CETKit/GameSettings.lua')
 Localizer = require("modules/localizedText.lua")
 require("modules/commonFunctions.lua")
 require("modules/tdoDebug.lua")
+local nativeSandevistanTiers = require("modules/nativeSandevistanTiers.lua")
 
 local config = {}
 local default = require("config/nUIDefaults.lua")
@@ -11,7 +12,7 @@ local isLoaded = false
 local Initialized = false
 local ExternalMods = {}
 
-local TDO_VERSION = "v2.40"
+local TDO_VERSION = "v2.41"
 local ESR_VERSION = "d2026.6.11"
 
 local function lerpTier(v1, vTop, tier, total)
@@ -156,6 +157,7 @@ local WARPDANCER_TIER_FLATS = {
 
 local function applyWarpDancerTSDurRchrg(config)
 	if config.warpDancer == nil or config.warpDancer.enabled == false then return end
+	nativeSandevistanTiers.applyWarpDancerTiming(config.warpDancer)
 	local totalTiers = 7
 	for tier, flats in ipairs(WARPDANCER_TIER_FLATS) do
 		local slowPct = lerpTier(config.warpDancer.slowTimeMinPct, config.warpDancer.slowTimeMaxPct, tier, totalTiers)
@@ -172,6 +174,7 @@ local WARPDANCER_ACTIVATION_INLINE = { MK3 = 8, MK3Plus = 8, MK4 = 8, MK4Plus = 
 
 local function applyWarpDancerMoveSpeed(config)
 	if config.warpDancer == nil or config.warpDancer.enabled == false then return end
+	nativeSandevistanTiers.applyWarpDancerMoveSpeed(config.warpDancer)
 	local msMin = config.warpDancer.moveSpeedMin
 	local msMax = config.warpDancer.moveSpeedMax
 	for i, suffix in ipairs(WARPDANCER_TIER_SUFFIXES) do
@@ -252,6 +255,7 @@ local FALCON_TIER_FLATS = {
 
 local function applyFalconTweaks(config)
 	if config.falcon == nil or config.falcon.enabled == false then return end
+	nativeSandevistanTiers.applyFalcon(config.falcon)
 	local totalTiers = 5
 	for tier, flats in ipairs(FALCON_TIER_FLATS) do
 		local slowPct = lerpTier(config.falcon.slowTimeMinPct, config.falcon.slowTimeMaxPct, tier, totalTiers)
@@ -357,15 +361,40 @@ local function createApogeeMechanic(nativeSettings, path, nuiTxt, config, defaul
 	return handles
 end
 
+local FUSILLADE_ITEMS = {
+	"Items.TDO_FusilladeUncommon",
+	"Items.TDO_FusilladeUncommonPlus",
+	"Items.TDO_Fusillade",
+	"Items.TDO_FusilladePlus",
+	"Items.TDO_FusilladeEpic",
+	"Items.TDO_FusilladeEpicPlus",
+	"Items.TDO_FusilladeLegendary",
+	"Items.TDO_FusilladeLegendaryPlus",
+	"Items.TDO_FusilladeLegendaryPlusPlus",
+}
+
+local function scaleQuality(value, steps)
+	local factor = 1 + math.abs(steps) * 0.1
+	if steps >= 0 then return value * factor end
+	return value / factor
+end
+
 local function applyFusilladeTweaks(config)
 	if config.fusillade == nil then return end
-	TweakDB:SetFlat("Items.TDO_Fusillade_TimeScale.value", config.fusillade.timeScale)
-	TweakDB:SetFlat("Items.TDO_Fusillade_Duration.value", config.fusillade.durationMin)
-	TweakDB:SetFlat("Items.TDO_FusilladePlus_Duration.value", config.fusillade.durationMax)
-	TweakDB:SetFlat("Items.TDO_Fusillade_Recharge.value", config.fusillade.cooldownMax)
-	TweakDB:SetFlat("Items.TDO_FusilladePlus_Recharge.value", config.fusillade.cooldownMin)
-	TweakDB:SetFlat("Items.TDO_Fusillade_RecoilKickMin.value", config.fusillade.recoil)
-	TweakDB:SetFlat("Items.TDO_Fusillade_RecoilKickMax.value", config.fusillade.recoil)
+	local fusillade = config.fusillade
+	for rank, item in ipairs(FUSILLADE_ITEMS) do
+		local steps = rank - math.max(3, math.min(4, rank))
+		local duration = rank < 4 and fusillade.durationMin or fusillade.durationMax
+		local recharge = rank < 4 and fusillade.cooldownMax or fusillade.cooldownMin
+		TweakDB:SetFlat(item .. "_Duration.value", scaleQuality(duration, steps))
+		TweakDB:SetFlat(item .. "_Recharge.value", scaleQuality(recharge, -steps))
+		if rank ~= 4 then
+			local recoil = scaleQuality(fusillade.recoil, -steps)
+			TweakDB:SetFlat(item .. "_TimeScale.value", 1 - math.min(0.99, scaleQuality(1 - fusillade.timeScale, steps)))
+			TweakDB:SetFlat(item .. "_RecoilKickMin.value", recoil)
+			TweakDB:SetFlat(item .. "_RecoilKickMax.value", recoil)
+		end
+	end
 end
 
 local function createFusilladeMechanic(nativeSettings, path, nuiTxt, config, default)
@@ -393,12 +422,30 @@ local function createFusilladeMechanic(nativeSettings, path, nuiTxt, config, def
 	return handles
 end
 
+local KUROSAWA_ITEMS = {
+	"Items.TDO_KurosawaUncommon",
+	"Items.TDO_KurosawaUncommonPlus",
+	"Items.TDO_KurosawaRare",
+	"Items.TDO_KurosawaRarePlus",
+	"Items.TDO_Kurosawa",
+	"Items.TDO_KurosawaPlus",
+	"Items.TDO_KurosawaLegendary",
+	"Items.TDO_KurosawaLegendaryPlus",
+	"Items.TDO_KurosawaLegendaryPlusPlus",
+}
+
 local function applyKurosawaTweaks(config)
 	if config.kurosawa == nil then return end
+	local kurosawa = config.kurosawa
 	TweakDB:SetFlat("Items.TDO_Kurosawa_Duration.value", 999.0)
-	TweakDB:SetFlat("Items.TDO_Kurosawa_Recharge.value", config.kurosawa.cooldown)
-	TweakDB:SetFlat("Items.TDO_Kurosawa_DamageReduction.value", config.kurosawa.drMin)
-	TweakDB:SetFlat("Items.TDO_KurosawaPlus_DamageReduction.value", config.kurosawa.drMax)
+	for rank, item in ipairs(KUROSAWA_ITEMS) do
+		local steps = rank - math.max(5, math.min(6, rank))
+		local reduction = rank < 6 and kurosawa.drMin or kurosawa.drMax
+		TweakDB:SetFlat(item .. "_DamageReduction.value", math.min(100, scaleQuality(reduction, steps)))
+		if rank ~= 6 then
+			TweakDB:SetFlat(item .. "_Recharge.value", scaleQuality(kurosawa.cooldown, -steps))
+		end
+	end
 end
 
 local function createKurosawaMechanic(nativeSettings, path, nuiTxt, config, default)
@@ -428,6 +475,10 @@ local function applyJuggernautCooldowns(config)
 	TweakDB:SetFlat("StatusEffects.TDO_JuggernautCooldown_T3_DurMod.value", lerpTier(config.juggernaut.cooldownMax, config.juggernaut.cooldownMin, 3, 5))
 	TweakDB:SetFlat("StatusEffects.TDO_JuggernautCooldown_T4_DurMod.value", lerpTier(config.juggernaut.cooldownMax, config.juggernaut.cooldownMin, 4, 5))
 	TweakDB:SetFlat("StatusEffects.TDO_JuggernautCooldown_T5_DurMod.value", lerpTier(config.juggernaut.cooldownMax, config.juggernaut.cooldownMin, 5, 5))
+	TweakDB:SetFlat("StatusEffects.TDO_JuggernautCooldown_T6_DurMod.value", config.juggernaut.cooldownMax * 1.125)
+	TweakDB:SetFlat("StatusEffects.TDO_JuggernautCooldown_T7_DurMod.value", config.juggernaut.cooldownMax * 1.0625)
+	TweakDB:SetFlat("StatusEffects.TDO_JuggernautCooldown_T8_DurMod.value", lerpTier(config.juggernaut.cooldownMax, config.juggernaut.cooldownMin, 2, 9))
+	TweakDB:SetFlat("StatusEffects.TDO_JuggernautCooldown_T9_DurMod.value", lerpTier(config.juggernaut.cooldownMax, config.juggernaut.cooldownMin, 4, 9))
 end
 
 local function createJuggernautMechanic(nativeSettings, path, nuiTxt, config, default)
@@ -458,6 +509,10 @@ local function applyPyrolithCooldowns(config)
 	TweakDB:SetFlat("StatusEffects.TDO_PyrolithCooldown_T3_DurMod.value", lerpTier(config.pyrolith.cooldownMax, config.pyrolith.cooldownMin, 3, 5))
 	TweakDB:SetFlat("StatusEffects.TDO_PyrolithCooldown_T4_DurMod.value", lerpTier(config.pyrolith.cooldownMax, config.pyrolith.cooldownMin, 4, 5))
 	TweakDB:SetFlat("StatusEffects.TDO_PyrolithCooldown_T5_DurMod.value", lerpTier(config.pyrolith.cooldownMax, config.pyrolith.cooldownMin, 5, 5))
+	TweakDB:SetFlat("StatusEffects.TDO_PyrolithCooldown_T6_DurMod.value", config.pyrolith.cooldownMax * 1.125)
+	TweakDB:SetFlat("StatusEffects.TDO_PyrolithCooldown_T7_DurMod.value", config.pyrolith.cooldownMax * 1.0625)
+	TweakDB:SetFlat("StatusEffects.TDO_PyrolithCooldown_T8_DurMod.value", lerpTier(config.pyrolith.cooldownMax, config.pyrolith.cooldownMin, 2, 9))
+	TweakDB:SetFlat("StatusEffects.TDO_PyrolithCooldown_T9_DurMod.value", lerpTier(config.pyrolith.cooldownMax, config.pyrolith.cooldownMin, 4, 9))
 end
 
 local function createPyrolithMechanic(nativeSettings, path, nuiTxt, config, default)
@@ -490,13 +545,29 @@ local function applyQuantumDurations(config)
 	TweakDB:SetFlat("Items.TDO_QuantumAdvancedPlusPlus_Duration.value", config.quantum.planningTimeSec)
 end
 
+local QUANTUM_ITEMS = {
+	"Items.TDO_QuantumUncommon",
+	"Items.TDO_QuantumUncommonPlus",
+	"Items.TDO_QuantumRare",
+	"Items.TDO_QuantumRarePlus",
+	"Items.TDO_Quantum",
+	"Items.TDO_QuantumPlus",
+	"Items.TDO_QuantumLegendary",
+	"Items.TDO_QuantumLegendaryPlus",
+	"Items.TDO_QuantumLegendaryPlusPlus",
+}
+
 local function applyQuantumRecharge(config)
 	if config.quantum == nil then return end
-	TweakDB:SetFlat("Items.TDO_Quantum_Recharge.value", lerpTier(config.quantum.cooldownMax, config.quantum.cooldownMin, 1, 5))
-	TweakDB:SetFlat("Items.TDO_QuantumPlus_Recharge.value", lerpTier(config.quantum.cooldownMax, config.quantum.cooldownMin, 2, 5))
-	TweakDB:SetFlat("Items.TDO_QuantumAdvanced_Recharge.value", lerpTier(config.quantum.cooldownMax, config.quantum.cooldownMin, 3, 5))
-	TweakDB:SetFlat("Items.TDO_QuantumAdvancedPlus_Recharge.value", lerpTier(config.quantum.cooldownMax, config.quantum.cooldownMin, 4, 5))
-	TweakDB:SetFlat("Items.TDO_QuantumAdvancedPlusPlus_Recharge.value", lerpTier(config.quantum.cooldownMax, config.quantum.cooldownMin, 5, 5))
+	local min = config.quantum.cooldownMin
+	local max = config.quantum.cooldownMax
+	for rank, item in ipairs(QUANTUM_ITEMS) do
+		local anchor = math.max(5, math.min(6, rank))
+		TweakDB:SetFlat(item .. "_Recharge.value", scaleQuality(lerpTier(max, min, anchor - 4, 5), anchor - rank))
+	end
+	TweakDB:SetFlat("Items.TDO_QuantumAdvanced_Recharge.value", lerpTier(max, min, 3, 5))
+	TweakDB:SetFlat("Items.TDO_QuantumAdvancedPlus_Recharge.value", lerpTier(max, min, 4, 5))
+	TweakDB:SetFlat("Items.TDO_QuantumAdvancedPlusPlus_Recharge.value", lerpTier(max, min, 5, 5))
 end
 
 local function createQuantumMechanic(nativeSettings, path, nuiTxt, config, default)
@@ -541,6 +612,10 @@ local function applySogimsuTweaks(config)
 	TweakDB:SetFlat("StatusEffects.TDO_SogimsuCooldown_T5_DurMod.value", lerpTier(config.sogimsu.cooldownMax, config.sogimsu.cooldownMin, 5, 7))
 	TweakDB:SetFlat("StatusEffects.TDO_SogimsuCooldown_T6_DurMod.value", lerpTier(config.sogimsu.cooldownMax, config.sogimsu.cooldownMin, 6, 7))
 	TweakDB:SetFlat("StatusEffects.TDO_SogimsuCooldown_T7_DurMod.value", lerpTier(config.sogimsu.cooldownMax, config.sogimsu.cooldownMin, 7, 7))
+	TweakDB:SetFlat("StatusEffects.TDO_SogimsuCooldown_T8_DurMod.value", config.sogimsu.cooldownMax * 1.125)
+	TweakDB:SetFlat("StatusEffects.TDO_SogimsuCooldown_T9_DurMod.value", config.sogimsu.cooldownMax * 1.0625)
+	TweakDB:SetFlat("Items.TDO_Sogimsu_DetSpeedUncommon.value", config.sogimsu.detSpeedMin * 0.75)
+	TweakDB:SetFlat("Items.TDO_Sogimsu_DetSpeedUncommonPlus.value", config.sogimsu.detSpeedMin * 0.875)
 	TweakDB:SetFlat("Items.TDO_Sogimsu_DetSpeedRare.value", lerpTier(config.sogimsu.detSpeedMin, config.sogimsu.detSpeedMax, 1, 7))
 	TweakDB:SetFlat("Items.TDO_Sogimsu_DetSpeedRarePlus.value", lerpTier(config.sogimsu.detSpeedMin, config.sogimsu.detSpeedMax, 2, 7))
 	TweakDB:SetFlat("Items.TDO_Sogimsu_DetSpeedEpic.value", lerpTier(config.sogimsu.detSpeedMin, config.sogimsu.detSpeedMax, 3, 7))
@@ -548,6 +623,8 @@ local function applySogimsuTweaks(config)
 	TweakDB:SetFlat("Items.TDO_Sogimsu_DetSpeedLegendary.value", lerpTier(config.sogimsu.detSpeedMin, config.sogimsu.detSpeedMax, 5, 7))
 	TweakDB:SetFlat("Items.TDO_Sogimsu_DetSpeedLegendaryPlus.value", lerpTier(config.sogimsu.detSpeedMin, config.sogimsu.detSpeedMax, 6, 7))
 	TweakDB:SetFlat("Items.TDO_Sogimsu_DetSpeedLegendaryPlusPlus.value", lerpTier(config.sogimsu.detSpeedMin, config.sogimsu.detSpeedMax, 7, 7))
+	TweakDB:SetFlat("Items.TDO_Sogimsu_StealthDmgUncommon.value", config.sogimsu.stealthDmgMin * 0.75)
+	TweakDB:SetFlat("Items.TDO_Sogimsu_StealthDmgUncommonPlus.value", config.sogimsu.stealthDmgMin * 0.875)
 	TweakDB:SetFlat("Items.TDO_Sogimsu_StealthDmgRare.value", lerpTier(config.sogimsu.stealthDmgMin, config.sogimsu.stealthDmgMax, 1, 7))
 	TweakDB:SetFlat("Items.TDO_Sogimsu_StealthDmgRarePlus.value", lerpTier(config.sogimsu.stealthDmgMin, config.sogimsu.stealthDmgMax, 2, 7))
 	TweakDB:SetFlat("Items.TDO_Sogimsu_StealthDmgEpic.value", lerpTier(config.sogimsu.stealthDmgMin, config.sogimsu.stealthDmgMax, 3, 7))
@@ -795,6 +872,7 @@ registerForEvent("onInit", function()
 
 		applyShrikeTweaks(config)
 		applyTantoTweaks(config)
+		nativeSandevistanTiers.applyEquipment(config)
 		applyWarpDancerTSDurRchrg(config)
 		applyWarpDancerMoveSpeed(config)
 		applyWarpDancerCardValues(config)
@@ -1368,9 +1446,7 @@ registerForEvent("onInit", function()
 			local falconRemove1 = { MK4 = 10, MK4Plus = 19, MK5 = 19, MK5Plus = 19, MK5PlusPlus = 19 }
 			local falconRemove2 = { MK4 = 2, MK4Plus = 11, MK5 = 11, MK5Plus = 11, MK5PlusPlus = 11 }
 			local falconActiveDesc = { MK4 = 1, MK4Plus = 10, MK5 = 10, MK5Plus = 10, MK5PlusPlus = 10 }
-			local falconValueZeroA = { MK4 = 8, MK4Plus = 17, MK5 = 17, MK5Plus = 17, MK5PlusPlus = 17 }
-			local falconValueZeroB = { MK4 = 9, MK4Plus = 18, MK5 = 18, MK5Plus = 18, MK5PlusPlus = 18 }
-			local falconValueZeroC = { MK4 = 26, MK4Plus = 6, MK5 = 6, MK5Plus = 6, MK5PlusPlus = 6 }
+			local falconKillRecharge = { MK4 = 26, MK4Plus = 6, MK5 = 6, MK5Plus = 6, MK5PlusPlus = 6 }
 			local falconStatPoolClear = { MK4 = 17, MK4Plus = 26, MK5 = 26, MK5Plus = 26, MK5PlusPlus = 26 }
 			local fzLocActive = TweakDB:GetFlat("Attunements.TDO_FalconLoc.localizedDescription")
 			if fzLocActive ~= nil then fzLocActive = tostring(fzLocActive) end
@@ -1381,9 +1457,7 @@ registerForEvent("onInit", function()
 				removeFlatsFromFlatArr(itemPath .. ".OnEquip", { itemPath .. "_inline" .. tostring(falconRemove1[suffix]), itemPath .. "_inline" .. tostring(falconRemove2[suffix]), "Attunements.ReflexesSandyProlong" })
 				addFlatsToFlatArr(itemPath .. ".OnEquip", { "Attunements.TDO_Falcon", "Items.TDO_Falcon_WeaponBonus_Package" })
 				if fzLocActive ~= nil then TweakDB:SetFlat(itemPath .. "_inline" .. tostring(falconActiveDesc[suffix]) .. ".localizedDescription", fzLocActive) end
-				TweakDB:SetFlat(itemPath .. "_inline" .. tostring(falconValueZeroA[suffix]) .. ".value", 0.0)
-				TweakDB:SetFlat(itemPath .. "_inline" .. tostring(falconValueZeroB[suffix]) .. ".value", 0.0)
-				TweakDB:SetFlat(itemPath .. "_inline" .. tostring(falconValueZeroC[suffix]) .. ".value", 0.0)
+				TweakDB:SetFlat(itemPath .. "_inline" .. tostring(falconKillRecharge[suffix]) .. ".value", 0.0)
 				TweakDB:SetFlat(itemPath .. "_inline" .. tostring(falconStatPoolClear[suffix]) .. ".statPoolUpdates", {})
 			end
 		end

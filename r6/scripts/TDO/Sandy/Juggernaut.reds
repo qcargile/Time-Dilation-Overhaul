@@ -18,31 +18,38 @@ public let m_juggernautReleaseCallbackId: DelayID;
 public let m_juggernautShieldFx: ref<FxInstance>;
 
 public func TDO_Juggernaut_GetLockDuration(tier: Int32) -> Float {
-  return TDOConfig.LerpTier(TDOConfig.JuggernautLockDurationMin(), TDOConfig.JuggernautLockDurationMax(), tier, 5);
+  return TDOConfig.LerpTierWithBaseAnchors(TDOConfig.JuggernautLockDurationMin(), TDOConfig.JuggernautLockDurationMax(), tier);
 }
 
 public func TDO_Juggernaut_GetMaxRadius(tier: Int32) -> Float {
-  return TDOConfig.LerpTier(TDOConfig.JuggernautRadiusMin(), TDOConfig.JuggernautRadiusMax(), tier, 5);
+  return TDOConfig.LerpTierWithBaseAnchors(TDOConfig.JuggernautRadiusMin(), TDOConfig.JuggernautRadiusMax(), tier);
 }
 
 public func TDO_Juggernaut_GetAbsorbCap(tier: Int32) -> Float {
   switch tier {
-    case 1: return 500.0;
-    case 2: return 1000.0;
-    case 3: return 1500.0;
-    case 4: return 1500.0;
-    case 5: return 1500.0;
+    case 1: return 375.0;
+    case 2: return 437.5;
+    case 4: return 750.0;
+    case 5: return 1000.0;
+    case 6: return 1250.0;
+    case 7:
+    case 8:
+    case 9: return 1500.0;
   }
   return 500.0;
 }
 
 public func TDO_Juggernaut_GetCooldownSE(tier: Int32) -> TweakDBID {
   switch tier {
-    case 1: return t"StatusEffects.TDO_JuggernautCooldown_T1";
-    case 2: return t"StatusEffects.TDO_JuggernautCooldown_T2";
-    case 3: return t"StatusEffects.TDO_JuggernautCooldown_T3";
-    case 4: return t"StatusEffects.TDO_JuggernautCooldown_T4";
-    case 5: return t"StatusEffects.TDO_JuggernautCooldown_T5";
+    case 1: return t"StatusEffects.TDO_JuggernautCooldown_T6";
+    case 2: return t"StatusEffects.TDO_JuggernautCooldown_T7";
+    case 3: return t"StatusEffects.TDO_JuggernautCooldown_T1";
+    case 4: return t"StatusEffects.TDO_JuggernautCooldown_T8";
+    case 5: return t"StatusEffects.TDO_JuggernautCooldown_T2";
+    case 6: return t"StatusEffects.TDO_JuggernautCooldown_T9";
+    case 7: return t"StatusEffects.TDO_JuggernautCooldown_T3";
+    case 8: return t"StatusEffects.TDO_JuggernautCooldown_T4";
+    case 9: return t"StatusEffects.TDO_JuggernautCooldown_T5";
   }
   return t"StatusEffects.TDO_JuggernautCooldown_T1";
 }
@@ -97,6 +104,10 @@ public func TDO_Juggernaut_IsOnCooldown() -> Bool {
   if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_JuggernautCooldown_T3") { return true; }
   if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_JuggernautCooldown_T4") { return true; }
   if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_JuggernautCooldown_T5") { return true; }
+  if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_JuggernautCooldown_T6") { return true; }
+  if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_JuggernautCooldown_T7") { return true; }
+  if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_JuggernautCooldown_T8") { return true; }
+  if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_JuggernautCooldown_T9") { return true; }
   return false;
 }
 
@@ -256,7 +267,7 @@ public func TDO_Juggernaut_Release() -> Void {
 }
 
 public func TDO_Juggernaut_GetDamageMult(tier: Int32) -> Float {
-  return TDOConfig.LerpTier(TDOConfig.JuggernautDamageMultMin(), TDOConfig.JuggernautDamageMultMax(), tier, 5);
+  return TDOConfig.LerpTierWithBaseAnchors(TDOConfig.JuggernautDamageMultMin(), TDOConfig.JuggernautDamageMultMax(), tier);
 }
 
 @addMethod(PlayerPuppet)

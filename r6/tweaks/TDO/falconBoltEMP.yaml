@@ -57,3 +57,25 @@ Attacks.TDO_FalconBoltEMP_MK5PlusPlus_Damage:
   value: 1000
   modifierType: Additive
   statType: BaseStats.ElectricDamage
+
+Attacks.TDO_FalconBoltEMP_$(quality):
+  $instances:
+    - { quality: Uncommon }
+    - { quality: UncommonPlus }
+    - { quality: Rare }
+    - { quality: RarePlus }
+  $base: Attacks.EMPGrenadeLegendary
+  range: 4
+  statModifiers:
+    - !append-once Attacks.TDO_FalconBoltEMP_$(quality)_Damage
+
+Attacks.TDO_FalconBoltEMP_$(quality)_Damage:
+  $instances:
+    - { quality: Uncommon, value: 40 }
+    - { quality: UncommonPlus, value: 80 }
+    - { quality: Rare, value: 120 }
+    - { quality: RarePlus, value: 160 }
+  $type: gamedataConstantStatModifier_Record
+  modifierType: Additive
+  statType: BaseStats.ElectricDamage
+  value: $(value)

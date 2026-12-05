@@ -30,10 +30,14 @@ public func TDO_Quantum_GetTeleportRange(player: ref<PlayerPuppet>) -> Float {
   return TDO_Quantum_GetTeleportRangeForTier(player, TDO_Quantum_GetTier(player));
 }
 
+public func TDO_Quantum_GetRangePerCool(tier: Int32) -> Float {
+  return TDOConfig.ScaleQuality(TDOConfig.QuantumTeleportRangePerCool(), TDO_Quantum_TierSteps(tier));
+}
+
 public func TDO_Quantum_GetTeleportRangeForTier(player: ref<PlayerPuppet>, tier: Int32) -> Float {
   let stats: ref<StatsSystem> = GameInstance.GetStatsSystem(player.GetGame());
   let cool: Float = stats.GetStatValue(Cast<StatsObjectID>(player.GetEntityID()), gamedataStatType.Cool);
-  let range: Float = TDOConfig.LerpTier(TDOConfig.QuantumTeleportRangeMin(), TDOConfig.QuantumTeleportRangeMax(), tier, 5) + cool * TDOConfig.QuantumTeleportRangePerCool();
+  let range: Float = TDO_Quantum_Scale(TDOConfig.QuantumTeleportRangeMin(), TDOConfig.QuantumTeleportRangeMax(), tier, false) + cool * TDO_Quantum_GetRangePerCool(tier);
   return range;
 }
 

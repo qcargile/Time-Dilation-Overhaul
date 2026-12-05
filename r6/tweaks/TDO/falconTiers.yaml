@@ -1,0 +1,218 @@
+Items.TDO_FalconUncommon:
+  $base: Items.AdvancedSandevistanC4MK4
+  quality: Quality.Uncommon
+  nextUpgradeItem: Items.TDO_FalconUncommonPlus
+  upgradeCostMult: 1.5
+  variants:
+    - Variants.Humanity20Cost
+  OnEquip:
+    - !remove Items.AdvancedSandevistanC4MK4_inline0
+    - !remove Items.AdvancedSandevistanC4MK4_inline4
+    - !append-once Items.TDO_FalconUncommon_VanillaCard
+    - !append-once Items.TDO_FalconUncommon_ActiveStats
+  statModifiers:
+    - !remove Items.AdvancedSandevistanC4MK4_inline22
+    - !remove Items.AdvancedSandevistanC4MK4_inline23
+    - !remove Items.AdvancedSandevistanC4MK4_inline24
+    - !append-once Items.TDO_FalconUncommon_Duration
+    - !append-once Items.TDO_FalconUncommon_TimeScale
+    - !append-once Items.TDO_FalconUncommon_Recharge
+
+Items.TDO_FalconUncommonPlus:
+  $base: Items.AdvancedSandevistanC4MK4
+  quality: Quality.UncommonPlus
+  nextUpgradeItem: Items.TDO_FalconRare
+  upgradeCostMult: 1.5
+  variants:
+    - Variants.Humanity20Cost
+  OnEquip:
+    - !remove Items.AdvancedSandevistanC4MK4_inline0
+    - !remove Items.AdvancedSandevistanC4MK4_inline4
+    - !append-once Items.TDO_FalconUncommonPlus_VanillaCard
+    - !append-once Items.TDO_FalconUncommonPlus_ActiveStats
+  statModifiers:
+    - !remove Items.AdvancedSandevistanC4MK4_inline22
+    - !remove Items.AdvancedSandevistanC4MK4_inline23
+    - !remove Items.AdvancedSandevistanC4MK4_inline24
+    - !append-once Items.TDO_FalconUncommonPlus_Duration
+    - !append-once Items.TDO_FalconUncommonPlus_TimeScale
+    - !append-once Items.TDO_FalconUncommonPlus_Recharge
+
+Items.TDO_FalconRare:
+  $base: Items.AdvancedSandevistanC4MK4
+  quality: Quality.Rare
+  nextUpgradeItem: Items.TDO_FalconRarePlus
+  upgradeCostMult: 1.5
+  variants:
+    - Variants.Humanity25Cost
+  OnEquip:
+    - !remove Items.AdvancedSandevistanC4MK4_inline0
+    - !remove Items.AdvancedSandevistanC4MK4_inline4
+    - !append-once Items.TDO_FalconRare_VanillaCard
+    - !append-once Items.TDO_FalconRare_ActiveStats
+  statModifiers:
+    - !remove Items.AdvancedSandevistanC4MK4_inline22
+    - !remove Items.AdvancedSandevistanC4MK4_inline23
+    - !remove Items.AdvancedSandevistanC4MK4_inline24
+    - !append-once Items.TDO_FalconRare_Duration
+    - !append-once Items.TDO_FalconRare_TimeScale
+    - !append-once Items.TDO_FalconRare_Recharge
+
+Items.TDO_FalconRarePlus:
+  $base: Items.AdvancedSandevistanC4MK4
+  quality: Quality.RarePlus
+  nextUpgradeItem: Items.AdvancedSandevistanC4MK4
+  upgradeCostMult: 1.5
+  variants:
+    - Variants.Humanity25Cost
+  OnEquip:
+    - !remove Items.AdvancedSandevistanC4MK4_inline0
+    - !remove Items.AdvancedSandevistanC4MK4_inline4
+    - !append-once Items.TDO_FalconRarePlus_VanillaCard
+    - !append-once Items.TDO_FalconRarePlus_ActiveStats
+  statModifiers:
+    - !remove Items.AdvancedSandevistanC4MK4_inline22
+    - !remove Items.AdvancedSandevistanC4MK4_inline23
+    - !remove Items.AdvancedSandevistanC4MK4_inline24
+    - !append-once Items.TDO_FalconRarePlus_Duration
+    - !append-once Items.TDO_FalconRarePlus_TimeScale
+    - !append-once Items.TDO_FalconRarePlus_Recharge
+
+Items.$(item)_ActiveStats:
+  $instances:
+    - { item: TDO_FalconUncommon }
+    - { item: TDO_FalconUncommonPlus }
+    - { item: TDO_FalconRare }
+    - { item: TDO_FalconRarePlus }
+  $type: gamedataGameplayLogicPackage_Record
+  stackable: False
+  effectors:
+    - Items.$(item)_ActiveEffector
+
+Items.$(item)_ActiveEffector:
+  $instances:
+    - { item: TDO_FalconUncommon }
+    - { item: TDO_FalconUncommonPlus }
+    - { item: TDO_FalconRare }
+    - { item: TDO_FalconRarePlus }
+  $type: gamedataApplyStatGroupEffector_Record
+  effectorClassName: ApplyStatGroupEffector
+  prereqRecord: Items.TDO_Falcon_TDPrereq
+  removeWithEffector: True
+  removeAfterActionCall: False
+  removeAfterPrereqCheck: False
+  statGroup: Items.$(item)_ActiveStatGroup
+
+Items.$(item)_ActiveStatGroup:
+  $instances:
+    - { item: TDO_FalconUncommon }
+    - { item: TDO_FalconUncommonPlus }
+    - { item: TDO_FalconRare }
+    - { item: TDO_FalconRarePlus }
+  $type: gamedataStatModifierGroup_Record
+  drawBasedOnStatType: False
+  optimiseCombinedModifiers: False
+  saveBasedOnStatType: False
+  statModsLimit: -1
+  statModifiers:
+    - Items.$(item)_CritChance
+    - Items.$(item)_CritDamage
+
+Items.$(item)_Duration:
+  $instances:
+    - { item: TDO_FalconUncommon, value: 5.94 }
+    - { item: TDO_FalconUncommonPlus, value: 6.93 }
+    - { item: TDO_FalconRare, value: 7.92 }
+    - { item: TDO_FalconRarePlus, value: 8.91 }
+  $type: gamedataConstantStatModifier_Record
+  modifierType: Additive
+  statType: BaseStats.TimeDilationSandevistanDuration
+  value: $(value)
+
+Items.$(item)_TimeScale:
+  $instances:
+    - { item: TDO_FalconUncommon, value: 0.58 }
+    - { item: TDO_FalconUncommonPlus, value: 0.51 }
+    - { item: TDO_FalconRare, value: 0.44 }
+    - { item: TDO_FalconRarePlus, value: 0.37 }
+  $type: gamedataConstantStatModifier_Record
+  modifierType: Additive
+  statType: BaseStats.TimeDilationSandevistanTimeScale
+  value: $(value)
+
+Items.$(item)_Recharge:
+  $instances:
+    - { item: TDO_FalconUncommon, value: 56.0 }
+    - { item: TDO_FalconUncommonPlus, value: 52.0 }
+    - { item: TDO_FalconRare, value: 48.0 }
+    - { item: TDO_FalconRarePlus, value: 44.0 }
+  $type: gamedataConstantStatModifier_Record
+  modifierType: Additive
+  statType: BaseStats.TimeDilationSandevistanRechargeDuration
+  value: $(value)
+
+Items.$(item)_CritChance:
+  $instances:
+    - { item: TDO_FalconUncommon, value: 3.0 }
+    - { item: TDO_FalconUncommonPlus, value: 3.5 }
+    - { item: TDO_FalconRare, value: 4.0 }
+    - { item: TDO_FalconRarePlus, value: 4.5 }
+  $type: gamedataConstantStatModifier_Record
+  modifierType: Additive
+  statType: BaseStats.CritChance
+  value: $(value)
+
+Items.$(item)_CritDamage:
+  $instances:
+    - { item: TDO_FalconUncommon, value: 3.0 }
+    - { item: TDO_FalconUncommonPlus, value: 3.5 }
+    - { item: TDO_FalconRare, value: 4.0 }
+    - { item: TDO_FalconRarePlus, value: 4.5 }
+  $type: gamedataConstantStatModifier_Record
+  modifierType: Additive
+  statType: BaseStats.CritDamage
+  value: $(value)
+
+Items.TDO_Falcon_ActiveCard:
+  $type: gamedataGameplayLogicPackage_Record
+  UIData:
+    $base: Attunements.TDO_FalconLoc
+    floatValues: [24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 7.2, 63.0]
+
+Items.$(item)_VanillaCard:
+  $instances:
+    - { item: TDO_FalconUncommon, slow: 42.0, crit: 3.0, duration: 5.94 }
+    - { item: TDO_FalconUncommonPlus, slow: 49.0, crit: 3.5, duration: 6.93 }
+    - { item: TDO_FalconRare, slow: 56.0, crit: 4.0, duration: 7.92 }
+    - { item: TDO_FalconRarePlus, slow: 63.0, crit: 4.5, duration: 8.91 }
+  $type: gamedataGameplayLogicPackage_Record
+  UIData:
+    $type: gamedataGameplayLogicPackageUIData_Record
+    localizedDescription: LocKey#92103
+    floatValues: [$(slow), 5.0, $(crit), $(crit), 5.0, 10.0, $(duration)]
+
+Items.$(item)_Attunement:
+  $instances:
+    - { item: TDO_FalconUncommon, duration: 0.06, weapon: 0.003, weaponPct: 0.3, cap: 6.0 }
+    - { item: TDO_FalconUncommonPlus, duration: 0.07, weapon: 0.0035, weaponPct: 0.35, cap: 7.0 }
+    - { item: TDO_FalconRare, duration: 0.08, weapon: 0.004, weaponPct: 0.4, cap: 8.0 }
+    - { item: TDO_FalconRarePlus, duration: 0.09, weapon: 0.0045, weaponPct: 0.45, cap: 9.0 }
+  $base: Attunements.TDO_Falcon
+  UIData:
+    $base: Attunements.TDO_Falcon_UI
+    floatValues: [$(duration), 0.0, $(weaponPct), 0.0, $(cap)]
+  stats:
+    - $type: CombinedStatModifier
+      opSymbol: '*'
+      refObject: Self
+      refStat: BaseStats.TechnicalAbility
+      value: $(duration)
+      modifierType: Additive
+      statType: BaseStats.TimeDilationSandevistanDuration
+    - $type: CombinedStatModifier
+      opSymbol: '*'
+      refObject: Player
+      refStat: BaseStats.TechnicalAbility
+      value: $(weapon)
+      modifierType: Additive
+      statType: BaseStats.AttunementHelper

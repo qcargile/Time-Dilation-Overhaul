@@ -24,57 +24,73 @@ public let m_pyrolithOriginalGrenadeID: EntityID;
 public let m_pyrolithBuffFx: ref<FxInstance>;
 
 public func TDO_Pyrolith_GetActiveDuration(tier: Int32) -> Float {
-  return TDOConfig.LerpTier(TDOConfig.PyrolithDurationMin(), TDOConfig.PyrolithDurationMax(), tier, 5);
+  return TDOConfig.LerpTierWithBaseAnchors(TDOConfig.PyrolithDurationMin(), TDOConfig.PyrolithDurationMax(), tier);
 }
 
 public func TDO_Pyrolith_GetBulletExplosionRadius(tier: Int32) -> Float {
   switch tier {
-    case 1: return TDOConfig.PyrolithBulletExplosionRadius_T1();
-    case 2: return TDOConfig.PyrolithBulletExplosionRadius_T2();
-    case 3: return TDOConfig.PyrolithBulletExplosionRadius_T3();
-    case 4: return TDOConfig.PyrolithBulletExplosionRadius_T4();
-    case 5: return TDOConfig.PyrolithBulletExplosionRadius_T5();
+    case 1:
+    case 2: return TDOConfig.ScaleFromRare(TDOConfig.PyrolithBulletExplosionRadius_T1(), tier);
+    case 3: return TDOConfig.PyrolithBulletExplosionRadius_T1();
+    case 4: return (TDOConfig.PyrolithBulletExplosionRadius_T1() + TDOConfig.PyrolithBulletExplosionRadius_T2()) * 0.5;
+    case 5: return TDOConfig.PyrolithBulletExplosionRadius_T2();
+    case 6: return (TDOConfig.PyrolithBulletExplosionRadius_T2() + TDOConfig.PyrolithBulletExplosionRadius_T3()) * 0.5;
+    case 7: return TDOConfig.PyrolithBulletExplosionRadius_T3();
+    case 8: return TDOConfig.PyrolithBulletExplosionRadius_T4();
+    case 9: return TDOConfig.PyrolithBulletExplosionRadius_T5();
   }
   return TDOConfig.PyrolithBulletExplosionRadius_T1();
 }
 
 public func TDO_Pyrolith_GetCooldownSE(tier: Int32) -> TweakDBID {
   switch tier {
-    case 1: return t"StatusEffects.TDO_PyrolithCooldown_T1";
-    case 2: return t"StatusEffects.TDO_PyrolithCooldown_T2";
-    case 3: return t"StatusEffects.TDO_PyrolithCooldown_T3";
-    case 4: return t"StatusEffects.TDO_PyrolithCooldown_T4";
-    case 5: return t"StatusEffects.TDO_PyrolithCooldown_T5";
+    case 1: return t"StatusEffects.TDO_PyrolithCooldown_T6";
+    case 2: return t"StatusEffects.TDO_PyrolithCooldown_T7";
+    case 3: return t"StatusEffects.TDO_PyrolithCooldown_T1";
+    case 4: return t"StatusEffects.TDO_PyrolithCooldown_T8";
+    case 5: return t"StatusEffects.TDO_PyrolithCooldown_T2";
+    case 6: return t"StatusEffects.TDO_PyrolithCooldown_T9";
+    case 7: return t"StatusEffects.TDO_PyrolithCooldown_T3";
+    case 8: return t"StatusEffects.TDO_PyrolithCooldown_T4";
+    case 9: return t"StatusEffects.TDO_PyrolithCooldown_T5";
   }
   return t"StatusEffects.TDO_PyrolithCooldown_T1";
 }
 
 public func TDO_Pyrolith_GetExplosionDamage(tier: Int32) -> Float {
-  return TDOConfig.LerpTier(TDOConfig.PyrolithExplosionDamageMin(), TDOConfig.PyrolithExplosionDamageMax(), tier, 5);
+  return TDOConfig.LerpTierWithBaseAnchors(TDOConfig.PyrolithExplosionDamageMin(), TDOConfig.PyrolithExplosionDamageMax(), tier);
 }
 
 public func TDO_Pyrolith_GetClusterCount(tier: Int32) -> Int32 {
-  return Cast<Int32>(TDOConfig.LerpTier(TDOConfig.PyrolithClusterCountMin(), TDOConfig.PyrolithClusterCountMax(), tier, 5) + 0.5);
+  return Cast<Int32>(TDOConfig.LerpTierWithBaseAnchors(TDOConfig.PyrolithClusterCountMin(), TDOConfig.PyrolithClusterCountMax(), tier) + 0.5);
 }
 
 public func TDO_Pyrolith_GetClusterDamageScalar(tier: Int32) -> Float {
   switch tier {
-    case 1: return TDOConfig.PyrolithClusterDamageScalar_T1();
-    case 2: return TDOConfig.PyrolithClusterDamageScalar_T2();
-    case 3: return TDOConfig.PyrolithClusterDamageScalar_T3();
-    case 4: return TDOConfig.PyrolithClusterDamageScalar_T4();
-    case 5: return TDOConfig.PyrolithClusterDamageScalar_T5();
+    case 1:
+    case 2: return TDOConfig.ScaleFromRare(TDOConfig.PyrolithClusterDamageScalar_T1(), tier);
+    case 3: return TDOConfig.PyrolithClusterDamageScalar_T1();
+    case 4: return (TDOConfig.PyrolithClusterDamageScalar_T1() + TDOConfig.PyrolithClusterDamageScalar_T2()) * 0.5;
+    case 5: return TDOConfig.PyrolithClusterDamageScalar_T2();
+    case 6: return (TDOConfig.PyrolithClusterDamageScalar_T2() + TDOConfig.PyrolithClusterDamageScalar_T3()) * 0.5;
+    case 7: return TDOConfig.PyrolithClusterDamageScalar_T3();
+    case 8: return TDOConfig.PyrolithClusterDamageScalar_T4();
+    case 9: return TDOConfig.PyrolithClusterDamageScalar_T5();
   }
   return TDOConfig.PyrolithClusterDamageScalar_T1();
 }
 
 public func TDO_Pyrolith_GetThrowVelocityMultiplier(tier: Int32) -> Float {
   switch tier {
-    case 1: return TDOConfig.PyrolithThrowVelocityMultiplier_T1();
-    case 2: return TDOConfig.PyrolithThrowVelocityMultiplier_T2();
-    case 3: return TDOConfig.PyrolithThrowVelocityMultiplier_T3();
-    case 4: return TDOConfig.PyrolithThrowVelocityMultiplier_T4();
-    case 5: return TDOConfig.PyrolithThrowVelocityMultiplier_T5();
+    case 1:
+    case 2: return 1.0 + TDOConfig.ScaleFromRare(TDOConfig.PyrolithThrowVelocityMultiplier_T1() - 1.0, tier);
+    case 3: return TDOConfig.PyrolithThrowVelocityMultiplier_T1();
+    case 4: return (TDOConfig.PyrolithThrowVelocityMultiplier_T1() + TDOConfig.PyrolithThrowVelocityMultiplier_T2()) * 0.5;
+    case 5: return TDOConfig.PyrolithThrowVelocityMultiplier_T2();
+    case 6: return (TDOConfig.PyrolithThrowVelocityMultiplier_T2() + TDOConfig.PyrolithThrowVelocityMultiplier_T3()) * 0.5;
+    case 7: return TDOConfig.PyrolithThrowVelocityMultiplier_T3();
+    case 8: return TDOConfig.PyrolithThrowVelocityMultiplier_T4();
+    case 9: return TDOConfig.PyrolithThrowVelocityMultiplier_T5();
   }
   return TDOConfig.PyrolithThrowVelocityMultiplier_T1();
 }
@@ -126,6 +142,10 @@ public func TDO_Pyrolith_IsOnCooldown() -> Bool {
   if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_PyrolithCooldown_T3") { return true; }
   if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_PyrolithCooldown_T4") { return true; }
   if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_PyrolithCooldown_T5") { return true; }
+  if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_PyrolithCooldown_T6") { return true; }
+  if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_PyrolithCooldown_T7") { return true; }
+  if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_PyrolithCooldown_T8") { return true; }
+  if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_PyrolithCooldown_T9") { return true; }
   return false;
 }
 

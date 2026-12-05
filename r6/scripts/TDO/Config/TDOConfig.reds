@@ -1,5 +1,10 @@
 public class TDOConfig {
 
+  public static func ScaleQuality(value: Float, steps: Int32) -> Float {
+    let factor: Float = 1.0 + AbsF(Cast<Float>(steps)) * 0.1;
+    return steps >= 0 ? value * factor : value / factor;
+  }
+
   public static func LerpTier(v1: Float, vTop: Float, tier: Int32, totalTiers: Int32) -> Float {
     if totalTiers <= 1 {
       return v1;
@@ -8,6 +13,26 @@ public class TDOConfig {
     if t < 0.0 { t = 0.0; }
     if t > 1.0 { t = 1.0; }
     return v1 + (vTop - v1) * t;
+  }
+
+  public static func ScaleFromRare(value: Float, tier: Int32) -> Float {
+    switch tier {
+      case 1: return value * 0.75;
+      case 2: return value * 0.875;
+    }
+    return value;
+  }
+
+  public static func LerpTierFromRare(v1: Float, vTop: Float, tier: Int32, totalTiers: Int32) -> Float {
+    if tier < 3 {
+      return TDOConfig.ScaleFromRare(v1, tier);
+    }
+    return TDOConfig.LerpTier(v1, vTop, tier - 2, totalTiers - 2);
+  }
+
+  public static func LerpTierWithBaseAnchors(v1: Float, vTop: Float, tier: Int32) -> Float {
+    let curveTier: Int32 = tier > 7 ? 7 + 2 * (tier - 7) : tier;
+    return TDOConfig.LerpTierFromRare(v1, vTop, curveTier, 11);
   }
 
   public static func SandevistanGracePeriodSeconds() -> Float {
@@ -931,7 +956,7 @@ public class TDOConfig {
 
   public static func FusilladeTimeScale() -> Float { return 0.25; }
   public static func FusilladeDurationMin() -> Float { return 2.0; }
-  public static func FusilladeDurationMax() -> Float { return 2.5; }
+  public static func FusilladeDurationMax() -> Float { return 3.0; }
   public static func FusilladeCooldownMin() -> Float { return 10.0; }
   public static func FusilladeCooldownMax() -> Float { return 15.0; }
   public static func FusilladeFireRateMult() -> Float { return 2.5; }

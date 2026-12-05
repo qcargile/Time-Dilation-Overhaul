@@ -10,8 +10,7 @@ public let m_tdoQuantumListener: ref<TDOSandyChargeListener>;
 
 @addMethod(PlayerPuppet)
 public final func TDO_Quantum_IsAdvancedEquipped() -> Bool {
-  let tdb: TweakDBID = TDO_Quantum_GetEquippedTDB(this);
-  return Equals(tdb, t"Items.TDO_QuantumAdvanced") || Equals(tdb, t"Items.TDO_QuantumAdvancedPlus") || Equals(tdb, t"Items.TDO_QuantumAdvancedPlusPlus");
+  return TDO_Quantum_GetTier(this) > 9;
 }
 
 @addMethod(PlayerPuppet)
@@ -51,8 +50,7 @@ public final func TDO_Quantum_ConsumeOneCharge() -> Void {
 
 @addMethod(PlayerPuppet)
 public final func TDO_Quantum_GetRechargeDuration() -> Float {
-  let tier: Int32 = TDO_Quantum_TierForTDB(TDO_Quantum_GetEquippedTDB(this));
-  return TDOConfig.LerpTier(TDOConfig.QuantumCooldownMax(), TDOConfig.QuantumCooldownMin(), tier, 5);
+  return TDO_Quantum_GetRechargeForTier(TDO_Quantum_GetTier(this));
 }
 
 @addMethod(PlayerPuppet)

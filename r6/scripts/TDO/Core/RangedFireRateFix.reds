@@ -4,57 +4,46 @@ public let m_tdoFusilladeRampHits: Int32;
 @addField(PlayerPuppet)
 public let m_tdoFusilladeShotInFlight: Bool;
 
+public func TDO_Fusillade_TierForItemTDB(itemTDB: TweakDBID) -> Int32 {
+  if Equals(itemTDB, t"Items.TDO_FusilladeUncommon") { return 1; }
+  if Equals(itemTDB, t"Items.TDO_FusilladeUncommonPlus") { return 2; }
+  if Equals(itemTDB, t"Items.TDO_Fusillade") { return 3; }
+  if Equals(itemTDB, t"Items.TDO_FusilladePlus") { return 4; }
+  if Equals(itemTDB, t"Items.TDO_FusilladeEpic") { return 5; }
+  if Equals(itemTDB, t"Items.TDO_FusilladeEpicPlus") { return 6; }
+  if Equals(itemTDB, t"Items.TDO_FusilladeLegendary") { return 7; }
+  if Equals(itemTDB, t"Items.TDO_FusilladeLegendaryPlus") { return 8; }
+  if Equals(itemTDB, t"Items.TDO_FusilladeLegendaryPlusPlus") { return 9; }
+  return 0;
+}
+
+public func TDO_Fusillade_TierSteps(tier: Int32) -> Int32 {
+  return tier - Clamp(tier, 3, 4);
+}
+
 public func TDO_Fusillade_IsEquipped(player: ref<PlayerPuppet>) -> Bool {
-  if !IsDefined(player) {
-    return false;
-  }
-  let es: ref<EquipmentSystem> = EquipmentSystem.GetInstance(player);
-  if !IsDefined(es) {
-    return false;
-  }
-  let pd: ref<EquipmentSystemPlayerData> = es.GetPlayerData(player);
-  if !IsDefined(pd) {
-    return false;
-  }
-  let i: Int32 = 0;
-  while i < 3 {
-    let itemID: ItemID = pd.GetItemInEquipSlot(gamedataEquipmentArea.SystemReplacementCW, i);
-    if ItemID.IsValid(itemID) {
-      let tdb: TweakDBID = ItemID.GetTDBID(itemID);
-      if Equals(tdb, t"Items.TDO_Fusillade") || Equals(tdb, t"Items.TDO_FusilladePlus") {
-        return true;
-      }
-    }
-    i += 1;
-  }
-  return false;
+  return TDO_Fusillade_GetEquippedTier(player) > 0;
 }
 
 public func TDO_Fusillade_GetEquippedTier(player: ref<PlayerPuppet>) -> Int32 {
   if !IsDefined(player) {
     return 0;
   }
-  let es: ref<EquipmentSystem> = EquipmentSystem.GetInstance(player);
-  if !IsDefined(es) {
+  let data: ref<EquipmentSystemPlayerData> = EquipmentSystem.GetData(player);
+  if !IsDefined(data) {
     return 0;
   }
-  let pd: ref<EquipmentSystemPlayerData> = es.GetPlayerData(player);
-  if !IsDefined(pd) {
-    return 0;
-  }
-  let i: Int32 = 0;
-  while i < 3 {
-    let itemID: ItemID = pd.GetItemInEquipSlot(gamedataEquipmentArea.SystemReplacementCW, i);
+  let slotCount: Int32 = data.GetNumberOfSlots(gamedataEquipmentArea.SystemReplacementCW, true);
+  let slot: Int32 = 0;
+  while slot < slotCount {
+    let itemID: ItemID = data.GetItemInEquipSlot(gamedataEquipmentArea.SystemReplacementCW, slot);
     if ItemID.IsValid(itemID) {
-      let tdb: TweakDBID = ItemID.GetTDBID(itemID);
-      if Equals(tdb, t"Items.TDO_FusilladePlus") {
-        return 2;
-      }
-      if Equals(tdb, t"Items.TDO_Fusillade") {
-        return 1;
+      let tier: Int32 = TDO_Fusillade_TierForItemTDB(ItemID.GetTDBID(itemID));
+      if tier > 0 {
+        return tier;
       }
     }
-    i += 1;
+    slot += 1;
   }
   return 0;
 }
@@ -84,30 +73,35 @@ public func TDO_Fusillade_IsMechanicActive(player: ref<PlayerPuppet>) -> Bool {
   return TDO_Fusillade_IsSandyActive(player);
 }
 
-public func TDO_Fusillade_GetRampFraction(player: ref<PlayerPuppet>) -> Float {
-  let start: Float;
-  if TDO_Fusillade_GetEquippedTier(player) >= 2 {
-    start = TDOConfig.FusilladeRampStartMax();
-  } else {
-    start = TDOConfig.FusilladeRampStartMin();
-  }
-  let frac: Float = start + Cast<Float>(player.m_tdoFusilladeRampHits) * TDOConfig.FusilladeRampStep();
-  if frac > 1.0 {
-    frac = 1.0;
-  }
-  if frac < 0.0 {
-    frac = 0.0;
-  }
-  return frac;
+public func TDO_Fusillade_RampStart(tier: Int32) -> Float {
+  let start: Float = tier < 4 ? TDOConfig.FusilladeRampStartMin() : TDOConfig.FusilladeRampStartMax();
+  return MinF(1.0, TDOConfig.ScaleQuality(start, TDO_Fusillade_TierSteps(tier)));
 }
 
-public func TDO_Fusillade_TryRefill(player: ref<PlayerPuppet>, rampFraction: Float) -> Void {
+public func TDO_Fusillade_FireRate(tier: Int32) -> Float {
+  return 1.0 + TDOConfig.ScaleQuality(TDOConfig.FusilladeFireRateMult() - 1.0, TDO_Fusillade_TierSteps(tier));
+}
+
+public func TDO_Fusillade_RampStep(tier: Int32) -> Float {
+  return MinF(1.0, TDOConfig.ScaleQuality(TDOConfig.FusilladeRampStep(), TDO_Fusillade_TierSteps(tier)));
+}
+
+public func TDO_Fusillade_RefillPerReflex(tier: Int32) -> Float {
+  return TDOConfig.ScaleQuality(TDOConfig.FusilladeAmmoRefillPerReflexes(), TDO_Fusillade_TierSteps(tier));
+}
+
+public func TDO_Fusillade_GetRampFraction(player: ref<PlayerPuppet>, tier: Int32) -> Float {
+  let frac: Float = TDO_Fusillade_RampStart(tier) + Cast<Float>(player.m_tdoFusilladeRampHits) * TDO_Fusillade_RampStep(tier);
+  return ClampF(frac, 0.0, 1.0);
+}
+
+public func TDO_Fusillade_TryRefill(player: ref<PlayerPuppet>, rampFraction: Float, tier: Int32) -> Void {
   if !TDOConfig.FusilladeAmmoRefillEnabled() {
     return;
   }
   let stats: ref<StatsSystem> = GameInstance.GetStatsSystem(player.GetGame());
   let reflexes: Float = stats.GetStatValue(Cast<StatsObjectID>(player.GetEntityID()), gamedataStatType.Reflexes);
-  let chance: Float = reflexes * TDOConfig.FusilladeAmmoRefillPerReflexes();
+  let chance: Float = reflexes * TDO_Fusillade_RefillPerReflex(tier);
   let maxChance: Float = TDOConfig.FusilladeAmmoRefillMaxChancePct();
   if chance > maxChance {
     chance = maxChance;
@@ -154,10 +148,11 @@ protected final const func CalcCycleTimeDeltaFactor(cycleTime: Float, scriptInte
   if !scriptInterface.GetTimeSystem().IsTimeDilationActive(n"sandevistan") {
     return wrappedMethod(cycleTime, scriptInterface);
   };
-  if !TDO_Fusillade_IsEquipped(player) {
+  let tier: Int32 = TDO_Fusillade_GetEquippedTier(player);
+  if tier == 0 {
     return wrappedMethod(cycleTime, scriptInterface);
   };
-  return (1.00 / globalTimeDilation) * TDOConfig.FusilladeFireRateMult();
+  return (1.00 / globalTimeDilation) * TDO_Fusillade_FireRate(tier);
 }
 
 @wrapMethod(ShootEvents)
@@ -185,7 +180,8 @@ public final static func ApplyDamage(hitEvent: ref<gameHitEvent>, forReal: Bool,
     return;
   }
   let player: ref<PlayerPuppet> = instigator as PlayerPuppet;
-  if !IsDefined(player) || !TDO_Fusillade_IsMechanicActive(player) {
+  let tier: Int32 = TDOConfig.FusilladeFireRateRealTimeEnabled() ? TDO_Fusillade_GetEquippedTier(player) : 0;
+  if tier == 0 || !TDO_Fusillade_IsSandyActive(player) {
     wrappedMethod(hitEvent, forReal, valuesLost);
     return;
   }
@@ -204,11 +200,11 @@ public final static func ApplyDamage(hitEvent: ref<gameHitEvent>, forReal: Bool,
     wrappedMethod(hitEvent, forReal, valuesLost);
     return;
   }
-  let frac: Float = TDO_Fusillade_GetRampFraction(player);
+  let frac: Float = TDO_Fusillade_GetRampFraction(player, tier);
   hitEvent.attackComputed.MultAttackValue(frac);
   wrappedMethod(hitEvent, forReal, valuesLost);
   player.m_tdoFusilladeRampHits += 1;
-  TDO_Fusillade_TryRefill(player, frac);
+  TDO_Fusillade_TryRefill(player, frac, tier);
 }
 
 @wrapMethod(SandevistanEvents)

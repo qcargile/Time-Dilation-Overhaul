@@ -1,0 +1,102 @@
+Vendors.TDO_$(model)Stock$(tier):
+  $instances:
+    - { model: Fusillade, tier: Uncommon, available: Fusillade }
+    - { model: Fusillade, tier: Epic, available: Fusillade }
+    - { model: Kurosawa, tier: Uncommon, available: Kurosawa }
+    - { model: Kurosawa, tier: Rare, available: Kurosawa }
+    - { model: Quantum, tier: Uncommon, available: Quantum }
+    - { model: Quantum, tier: Rare, available: Quantum }
+    - { model: Juggernaut, tier: Uncommon, available: Juggernaut }
+    - { model: Pyrolith, tier: Uncommon, available: Pyrolith }
+    - { model: Sogimsu, tier: Uncommon, available: Sogimsu }
+  $type: gamedataVendorItem_Record
+  item: Items.TDO_$(model)$(tier)
+  quantity:
+    - Vendors.Always_Present
+  generationPrereqs:
+    - Prereqs.AfterFirstVisitAtVictor
+    - LootPrereqs.$(tier)CWLevelAvailabilityAtVendor
+    - Prereqs.TDO_$(available)Available
+
+Vendors.TDO_$(model)StockLegendary:
+  $instances:
+    - { model: Fusillade }
+    - { model: Kurosawa }
+    - { model: Quantum }
+  $type: gamedataVendorItem_Record
+  item: Items.TDO_$(model)Legendary
+  quantity:
+    - Vendors.Always_Present
+  generationPrereqs:
+    - Prereqs.AfterFirstVisitAtVictor
+    - Prereqs.TDO_OSLevel40
+    - Prereqs.TDO_$(model)Available
+
+Vendors.wat_lch_ripperdoc_01.itemStock:
+  - !append-once Vendors.TDO_FusilladeStockUncommon
+  - !append-once Vendors.TDO_FusilladeStockEpic
+  - !append-once Vendors.TDO_FusilladeStockLegendary
+  - !append-once Vendors.TDO_JuggernautStockUncommon
+  - !append-once Vendors.TDO_PyrolithStockUncommon
+  - !append-once Vendors.TDO_SogimsuStockUncommon
+
+Vendors.wat_kab_ripperdoc_01.itemStock:
+  - !append-once Vendors.TDO_PyrolithStockUncommon
+  - !append-once Vendors.TDO_SogimsuStockUncommon
+
+Vendors.wbr_jpn_ripperdoc_01.itemStock:
+  - !append-once Vendors.TDO_KurosawaStockUncommon
+  - !append-once Vendors.TDO_KurosawaStockRare
+  - !append-once Vendors.TDO_KurosawaStockLegendary
+
+Vendors.pac_wwd_ripperdoc_01.itemStock:
+  - !append-once Vendors.TDO_QuantumStockUncommon
+  - !append-once Vendors.TDO_QuantumStockRare
+  - !append-once Vendors.TDO_QuantumStockLegendary
+
+Vendors.cz_monument_ripperdoc_farida.itemStock:
+  - !append-once Vendors.TDO_FusilladeStockEpic
+  - !append-once Vendors.TDO_FusilladeStockLegendary
+
+Vendors.TDO_$(model)NativeStock$(tier):
+  $instances:
+    - { model: WarpDancer, tier: Uncommon, stock: Vendors.AdvancedOSAndSkeletalRipperDoc_inline13 }
+    - { model: Falcon, tier: Uncommon, stock: Vendors.AdvancedOSAndSkeletalRipperDoc_inline13 }
+    - { model: Falcon, tier: Rare, stock: Vendors.AdvancedOSAndSkeletalRipperDoc_inline14 }
+  $base: $(stock)
+  item: Items.TDO_$(model)$(tier)
+
+Vendors.$(ripperdoc):
+  $instances:
+    - { ripperdoc: AdvancedOSAndSkeletalRipperDoc }
+    - { ripperdoc: AdvancedCollectiveRipperDoc }
+    - { ripperdoc: AdvancedCollectiveRipperDocGeneral }
+    - { ripperdoc: AdvancedCollectiveRipperDocVictor }
+    - { ripperdoc: AdvancedCollectiveRipperDocDogtown }
+    - { ripperdoc: EarlyGameRipperdoc }
+    - { ripperdoc: MidGameRipperdoc }
+    - { ripperdoc: EndGameRipperdoc }
+    - { ripperdoc: Ripperdoc_HUB }
+    - { ripperdoc: bls_ina_se1_ripperdoc_01 }
+    - { ripperdoc: bls_ina_se1_ripperdoc_02 }
+    - { ripperdoc: cct_dtn_ripdoc_01 }
+    - { ripperdoc: cz_con_ripdoc_01 }
+    - { ripperdoc: cz_monument_ripperdoc_anderson }
+    - { ripperdoc: cz_monument_ripperdoc_farida }
+    - { ripperdoc: cz_stadium_ripperdoc_01 }
+    - { ripperdoc: hey_spr_ripperdoc_01 }
+    - { ripperdoc: pac_wwd_ripperdoc_01 }
+    - { ripperdoc: std_arr_ripperdoc_01 }
+    - { ripperdoc: std_rcr_ripperdoc_01 }
+    - { ripperdoc: wat_kab_ripperdoc_01 }
+    - { ripperdoc: wat_kab_ripperdoc_02 }
+    - { ripperdoc: wat_kab_ripperdoc_03 }
+    - { ripperdoc: wat_lch_ripperdoc_01 }
+    - { ripperdoc: wat_nid_ripperdoc_01 }
+    - { ripperdoc: wbr_hil_ripdoc_01 }
+    - { ripperdoc: wbr_jpn_ripperdoc_01 }
+    - { ripperdoc: wbr_jpn_ripperdoc_02 }
+  itemStock:
+    - !append-once Vendors.TDO_WarpDancerNativeStockUncommon
+    - !append-once Vendors.TDO_FalconNativeStockUncommon
+    - !append-once Vendors.TDO_FalconNativeStockRare

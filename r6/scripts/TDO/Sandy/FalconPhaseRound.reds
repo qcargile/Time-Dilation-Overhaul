@@ -222,11 +222,19 @@ public func TDO_Falcon_FirePhaseRound(player: ref<PlayerPuppet>, weapon: ref<Wea
   TDOInfo("FalconBolt", s"Bystander VFX applied to \(bystanderCount) NPC(s) within 25m");
 
   let tier: Int32 = TDO_Falcon_GetEquippedTier(player);
-  let empRecordID: TweakDBID = t"Attacks.TDO_FalconBoltEMP_MK4";
-  if tier == 5 { empRecordID = t"Attacks.TDO_FalconBoltEMP_MK5PlusPlus"; }
-  else if tier == 4 { empRecordID = t"Attacks.TDO_FalconBoltEMP_MK5Plus"; }
-  else if tier == 3 { empRecordID = t"Attacks.TDO_FalconBoltEMP_MK5"; }
-  else if tier == 2 { empRecordID = t"Attacks.TDO_FalconBoltEMP_MK4Plus"; }
+  let empRecordID: TweakDBID;
+  switch tier {
+    case 1: empRecordID = t"Attacks.TDO_FalconBoltEMP_Uncommon"; break;
+    case 2: empRecordID = t"Attacks.TDO_FalconBoltEMP_UncommonPlus"; break;
+    case 3: empRecordID = t"Attacks.TDO_FalconBoltEMP_Rare"; break;
+    case 4: empRecordID = t"Attacks.TDO_FalconBoltEMP_RarePlus"; break;
+    case 5: empRecordID = t"Attacks.TDO_FalconBoltEMP_MK4"; break;
+    case 6: empRecordID = t"Attacks.TDO_FalconBoltEMP_MK4Plus"; break;
+    case 7: empRecordID = t"Attacks.TDO_FalconBoltEMP_MK5"; break;
+    case 8: empRecordID = t"Attacks.TDO_FalconBoltEMP_MK5Plus"; break;
+    case 9: empRecordID = t"Attacks.TDO_FalconBoltEMP_MK5PlusPlus"; break;
+    default: return;
+  }
   let empRecord: ref<Attack_Record> = TweakDBInterface.GetAttackRecord(empRecordID);
   TDOInfo("FalconBolt", s"Tier=\(tier), EMP record selected");
   if !IsDefined(empRecord) {

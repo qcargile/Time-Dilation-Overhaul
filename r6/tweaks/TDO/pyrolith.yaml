@@ -1,10 +1,14 @@
 Items.TDO_Pyrolith$(tier):
   $instances:
-    - { tier: Rare,              nextTier: Items.TDO_PyrolithEpic,              quality: Rare,              humanity: 18, activeDur: 10, explosionRadius: 2, bulletDmg: 25,  clusterCount: 1, clusterPct: 15, throwRange: 50,  rangeMult: 0.5,  cooldown: 60 }
-    - { tier: Epic,              nextTier: Items.TDO_PyrolithLegendary,         quality: Epic,              humanity: 20, activeDur: 12, explosionRadius: 3, bulletDmg: 50,  clusterCount: 2, clusterPct: 20, throwRange: 75,  rangeMult: 0.75, cooldown: 50 }
-    - { tier: Legendary,         nextTier: Items.TDO_PyrolithLegendaryPlus,     quality: Legendary,         humanity: 25, activeDur: 15, explosionRadius: 4, bulletDmg: 75,  clusterCount: 3, clusterPct: 25, throwRange: 100, rangeMult: 1.0,  cooldown: 45 }
-    - { tier: LegendaryPlus,     nextTier: Items.TDO_PyrolithLegendaryPlusPlus, quality: LegendaryPlus,     humanity: 30, activeDur: 17, explosionRadius: 5, bulletDmg: 100, clusterCount: 3, clusterPct: 25, throwRange: 100, rangeMult: 1.0,  cooldown: 40 }
-    - { tier: LegendaryPlusPlus, nextTier: None,                                quality: LegendaryPlusPlus, humanity: 35, activeDur: 20, explosionRadius: 6, bulletDmg: 125, clusterCount: 3, clusterPct: 25, throwRange: 100, rangeMult: 1.0,  cooldown: 35 }
+    - { tier: Uncommon,           nextTier: Items.TDO_PyrolithUncommonPlus,             quality: Uncommon, activeDur: 7.5, explosionRadius: 1.5, bulletDmg: 18.75, clusterCount: 1, clusterPct: 11.25, throwRange: 37.5, rangeMult: 0.375, cooldown: 67.5, grenadeRecharge: -0.6, grenadeRechargePct: -60, explosionResist: 1.125 }
+    - { tier: UncommonPlus,       nextTier: Items.TDO_PyrolithRare,                     quality: UncommonPlus, activeDur: 8.75, explosionRadius: 1.75, bulletDmg: 21.875, clusterCount: 1, clusterPct: 13.125, throwRange: 43.75, rangeMult: 0.4375, cooldown: 63.75, grenadeRecharge: -0.7, grenadeRechargePct: -70, explosionResist: 1.3125 }
+    - { tier: Rare,              nextTier: Items.TDO_PyrolithRarePlus,              quality: Rare,              humanity: 18, activeDur: 10, explosionRadius: 2, bulletDmg: 25,  clusterCount: 1, clusterPct: 15, throwRange: 50,  rangeMult: 0.5,  cooldown: 60, grenadeRecharge: -0.8, grenadeRechargePct: -80, explosionResist: 1.5 }
+    - { tier: RarePlus,           nextTier: Items.TDO_PyrolithEpic,                     quality: RarePlus, activeDur: 11.25, explosionRadius: 2.5, bulletDmg: 37.5, clusterCount: 1, clusterPct: 17.5, throwRange: 62.5, rangeMult: 0.625, cooldown: 55, grenadeRecharge: -0.8, grenadeRechargePct: -80, explosionResist: 1.5 }
+    - { tier: Epic,              nextTier: Items.TDO_PyrolithEpicPlus,         quality: Epic,              humanity: 20, activeDur: 12, explosionRadius: 3, bulletDmg: 50,  clusterCount: 2, clusterPct: 20, throwRange: 75,  rangeMult: 0.75, cooldown: 50, grenadeRecharge: -0.8, grenadeRechargePct: -80, explosionResist: 1.5 }
+    - { tier: EpicPlus,           nextTier: Items.TDO_PyrolithLegendary,                quality: EpicPlus, activeDur: 13.75, explosionRadius: 3.5, bulletDmg: 62.5, clusterCount: 2, clusterPct: 22.5, throwRange: 87.5, rangeMult: 0.875, cooldown: 47.5, grenadeRecharge: -0.8, grenadeRechargePct: -80, explosionResist: 1.5 }
+    - { tier: Legendary,         nextTier: Items.TDO_PyrolithLegendaryPlus,     quality: Legendary,         humanity: 25, activeDur: 15, explosionRadius: 4, bulletDmg: 75,  clusterCount: 3, clusterPct: 25, throwRange: 100, rangeMult: 1.0,  cooldown: 45, grenadeRecharge: -0.8, grenadeRechargePct: -80, explosionResist: 1.5 }
+    - { tier: LegendaryPlus,     nextTier: Items.TDO_PyrolithLegendaryPlusPlus, quality: LegendaryPlus,     humanity: 30, activeDur: 17, explosionRadius: 5, bulletDmg: 100, clusterCount: 3, clusterPct: 25, throwRange: 100, rangeMult: 1.0,  cooldown: 40, grenadeRecharge: -0.8, grenadeRechargePct: -80, explosionResist: 1.5 }
+    - { tier: LegendaryPlusPlus, nextTier: None,                                quality: LegendaryPlusPlus, humanity: 35, activeDur: 20, explosionRadius: 6, bulletDmg: 125, clusterCount: 3, clusterPct: 25, throwRange: 100, rangeMult: 1.0,  cooldown: 35, grenadeRecharge: -0.8, grenadeRechargePct: -80, explosionResist: 1.5 }
   $type: gamedataItem_Record
   animFeatureName: ItemData
   animName: ui_garment_pose
@@ -143,6 +147,7 @@ Items.TDO_Pyrolith$(tier):
           - $(clusterPct)
           - $(throwRange)
           - $(cooldown)
+          - $(grenadeRechargePct)
         intValues: []
         nameValues: []
         stats: []
@@ -154,14 +159,14 @@ Items.TDO_Pyrolith$(tier):
         - $type: gamedataConstantStatModifier_Record
           modifierType: AdditiveMultiplier
           statType: BaseStats.GrenadesRechargeDuration
-          value: -0.8
+          value: $(grenadeRecharge)
         - $type: gamedataCombinedStatModifier_Record
           modifierType: Additive
           opSymbol: '*'
           refObject: Player
           refStat: BaseStats.TechnicalAbility
           statType: BaseStats.ExplosionResistance
-          value: 1.5
+          value: $(explosionResist)
     - $type: gamedataGameplayLogicPackage_Record
       stackable: True
       UIData:
@@ -170,7 +175,7 @@ Items.TDO_Pyrolith$(tier):
         localizedDescription: LocKey#Attunement-TDO-Pyrolith-Desc
         localizedName: LocKey#Attunement-TDO-Pyrolith-Name
         floatValues:
-          - 1.5
+          - $(explosionResist)
           - 0
         intValues: []
         nameValues: []
@@ -330,6 +335,58 @@ StatusEffects.TDO_PyrolithCooldown_T5_DurMod:
   modifierType: Additive
   statType: BaseStats.MaxDuration
   value: 35
+
+StatusEffects.TDO_PyrolithCooldown_T6:
+  $base: StatusEffects.TDO_PyrolithCooldown_T1
+  duration: StatusEffects.TDO_PyrolithCooldown_T6_Dur
+
+StatusEffects.TDO_PyrolithCooldown_T6_Dur:
+  $base: StatusEffects.TDO_PyrolithCooldown_T1_Dur
+  statModifiers:
+    - StatusEffects.TDO_PyrolithCooldown_T6_DurMod
+
+StatusEffects.TDO_PyrolithCooldown_T6_DurMod:
+  $base: StatusEffects.TDO_PyrolithCooldown_T1_DurMod
+  value: 67.5
+
+StatusEffects.TDO_PyrolithCooldown_T7:
+  $base: StatusEffects.TDO_PyrolithCooldown_T1
+  duration: StatusEffects.TDO_PyrolithCooldown_T7_Dur
+
+StatusEffects.TDO_PyrolithCooldown_T7_Dur:
+  $base: StatusEffects.TDO_PyrolithCooldown_T1_Dur
+  statModifiers:
+    - StatusEffects.TDO_PyrolithCooldown_T7_DurMod
+
+StatusEffects.TDO_PyrolithCooldown_T7_DurMod:
+  $base: StatusEffects.TDO_PyrolithCooldown_T1_DurMod
+  value: 63.75
+
+StatusEffects.TDO_PyrolithCooldown_T8:
+  $base: StatusEffects.TDO_PyrolithCooldown_T1
+  duration: StatusEffects.TDO_PyrolithCooldown_T8_Dur
+
+StatusEffects.TDO_PyrolithCooldown_T8_Dur:
+  $base: StatusEffects.TDO_PyrolithCooldown_T1_Dur
+  statModifiers:
+    - StatusEffects.TDO_PyrolithCooldown_T8_DurMod
+
+StatusEffects.TDO_PyrolithCooldown_T8_DurMod:
+  $base: StatusEffects.TDO_PyrolithCooldown_T1_DurMod
+  value: 55
+
+StatusEffects.TDO_PyrolithCooldown_T9:
+  $base: StatusEffects.TDO_PyrolithCooldown_T1
+  duration: StatusEffects.TDO_PyrolithCooldown_T9_Dur
+
+StatusEffects.TDO_PyrolithCooldown_T9_Dur:
+  $base: StatusEffects.TDO_PyrolithCooldown_T1_Dur
+  statModifiers:
+    - StatusEffects.TDO_PyrolithCooldown_T9_DurMod
+
+StatusEffects.TDO_PyrolithCooldown_T9_DurMod:
+  $base: StatusEffects.TDO_PyrolithCooldown_T1_DurMod
+  value: 47.5
 
 Vendors.TDO_PyrolithStock$(tier):
   $instances:

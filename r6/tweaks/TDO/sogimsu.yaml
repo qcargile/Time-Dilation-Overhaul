@@ -1,12 +1,14 @@
 Items.TDO_Sogimsu$(tier):
   $instances:
-    - { tier: Rare,              nextTier: Items.TDO_SogimsuRarePlus,          quality: Rare,              humanity: 18, watchdogDur: 15, watchdogCooldown: 60, rechargeDur: 60, cooldownBase: 1, enterCost: -10, detSpeed: 20,  stealthDmg: 10 }
-    - { tier: RarePlus,          nextTier: Items.TDO_SogimsuEpic,              quality: RarePlus,          humanity: 20, watchdogDur: 18, watchdogCooldown: 55, rechargeDur: 55, cooldownBase: 1, enterCost: -10, detSpeed: 25,  stealthDmg: 13 }
-    - { tier: Epic,              nextTier: Items.TDO_SogimsuEpicPlus,          quality: Epic,              humanity: 22, watchdogDur: 22, watchdogCooldown: 50, rechargeDur: 50, cooldownBase: 1, enterCost: -10, detSpeed: 35,  stealthDmg: 17 }
-    - { tier: EpicPlus,          nextTier: Items.TDO_SogimsuLegendary,         quality: EpicPlus,          humanity: 25, watchdogDur: 26, watchdogCooldown: 45, rechargeDur: 45, cooldownBase: 1, enterCost: -10, detSpeed: 45,  stealthDmg: 22 }
-    - { tier: Legendary,         nextTier: Items.TDO_SogimsuLegendaryPlus,     quality: Legendary,         humanity: 28, watchdogDur: 30, watchdogCooldown: 40, rechargeDur: 40, cooldownBase: 1, enterCost: -10, detSpeed: 60,  stealthDmg: 30 }
-    - { tier: LegendaryPlus,     nextTier: Items.TDO_SogimsuLegendaryPlusPlus, quality: LegendaryPlus,     humanity: 32, watchdogDur: 35, watchdogCooldown: 35, rechargeDur: 35, cooldownBase: 1, enterCost: -10, detSpeed: 80,  stealthDmg: 45 }
-    - { tier: LegendaryPlusPlus, nextTier: None,                               quality: LegendaryPlusPlus, humanity: 35, watchdogDur: 40, watchdogCooldown: 30, rechargeDur: 30, cooldownBase: 1, enterCost: -10, detSpeed: 100, stealthDmg: 60 }
+    - { tier: Uncommon,           nextTier: Items.TDO_SogimsuUncommonPlus,              quality: Uncommon, watchdogDur: 11.25, watchdogCooldown: 67.5, rechargeDur: 67.5, cooldownBase: 1, enterCost: -10, detSpeed: 15, stealthDmg: 7.5, interventions: 2, camoBase: 3.75, camoPerCool: 0.1875 }
+    - { tier: UncommonPlus,       nextTier: Items.TDO_SogimsuRare,                      quality: UncommonPlus, watchdogDur: 13.125, watchdogCooldown: 63.75, rechargeDur: 63.75, cooldownBase: 1, enterCost: -10, detSpeed: 17.5, stealthDmg: 8.75, interventions: 3, camoBase: 4.375, camoPerCool: 0.21875 }
+    - { tier: Rare,              nextTier: Items.TDO_SogimsuRarePlus,          quality: Rare,              humanity: 18, watchdogDur: 15, watchdogCooldown: 60, rechargeDur: 60, cooldownBase: 1, enterCost: -10, detSpeed: 20,  stealthDmg: 10, interventions: 3, camoBase: 5, camoPerCool: 0.25 }
+    - { tier: RarePlus,          nextTier: Items.TDO_SogimsuEpic,              quality: RarePlus,          humanity: 20, watchdogDur: 18, watchdogCooldown: 55, rechargeDur: 55, cooldownBase: 1, enterCost: -10, detSpeed: 25,  stealthDmg: 13, interventions: 3, camoBase: 5, camoPerCool: 0.25 }
+    - { tier: Epic,              nextTier: Items.TDO_SogimsuEpicPlus,          quality: Epic,              humanity: 22, watchdogDur: 22, watchdogCooldown: 50, rechargeDur: 50, cooldownBase: 1, enterCost: -10, detSpeed: 35,  stealthDmg: 17, interventions: 3, camoBase: 5, camoPerCool: 0.25 }
+    - { tier: EpicPlus,          nextTier: Items.TDO_SogimsuLegendary,         quality: EpicPlus,          humanity: 25, watchdogDur: 26, watchdogCooldown: 45, rechargeDur: 45, cooldownBase: 1, enterCost: -10, detSpeed: 45,  stealthDmg: 22, interventions: 3, camoBase: 5, camoPerCool: 0.25 }
+    - { tier: Legendary,         nextTier: Items.TDO_SogimsuLegendaryPlus,     quality: Legendary,         humanity: 28, watchdogDur: 30, watchdogCooldown: 40, rechargeDur: 40, cooldownBase: 1, enterCost: -10, detSpeed: 60,  stealthDmg: 30, interventions: 3, camoBase: 5, camoPerCool: 0.25 }
+    - { tier: LegendaryPlus,     nextTier: Items.TDO_SogimsuLegendaryPlusPlus, quality: LegendaryPlus,     humanity: 32, watchdogDur: 35, watchdogCooldown: 35, rechargeDur: 35, cooldownBase: 1, enterCost: -10, detSpeed: 80,  stealthDmg: 45, interventions: 3, camoBase: 5, camoPerCool: 0.25 }
+    - { tier: LegendaryPlusPlus, nextTier: None,                               quality: LegendaryPlusPlus, humanity: 35, watchdogDur: 40, watchdogCooldown: 30, rechargeDur: 30, cooldownBase: 1, enterCost: -10, detSpeed: 100, stealthDmg: 60, interventions: 3, camoBase: 5, camoPerCool: 0.25 }
   $type: gamedataItem_Record
   animFeatureName: ItemData
   animName: ui_garment_pose
@@ -142,8 +144,8 @@ Items.TDO_Sogimsu$(tier):
           - $(watchdogCooldown)
           - $(detSpeed)
           - $(stealthDmg)
-          - 3
-          - 5
+          - $(interventions)
+          - $(camoBase)
         intValues: []
         nameValues: []
         stats: []
@@ -162,7 +164,7 @@ Items.TDO_Sogimsu$(tier):
         localizedDescription: LocKey#Attunement-TDO-Sogimsu-Desc
         localizedName: LocKey#Attunement-TDO-Sogimsu-Name
         floatValues:
-          - 0.25
+          - $(camoPerCool)
           - 0
         intValues: []
         nameValues: []
@@ -176,6 +178,8 @@ Items.TDO_Sogimsu$(tier):
 
 Items.TDO_Sogimsu_DetSpeed$(tier):
   $instances:
+    - { tier: Uncommon,          val: 15 }
+    - { tier: UncommonPlus,      val: 17.5 }
     - { tier: Rare,              val: 20 }
     - { tier: RarePlus,          val: 25 }
     - { tier: Epic,              val: 35 }
@@ -190,6 +194,8 @@ Items.TDO_Sogimsu_DetSpeed$(tier):
 
 Items.TDO_Sogimsu_StealthDmg$(tier):
   $instances:
+    - { tier: Uncommon,          val: 7.5 }
+    - { tier: UncommonPlus,      val: 8.75 }
     - { tier: Rare,              val: 10 }
     - { tier: RarePlus,          val: 13 }
     - { tier: Epic,              val: 17 }
@@ -371,6 +377,32 @@ StatusEffects.TDO_SogimsuCooldown_T7_DurMod:
   statType: BaseStats.MaxDuration
   value: 30
 
+StatusEffects.TDO_SogimsuCooldown_T8:
+  $base: StatusEffects.TDO_SogimsuCooldown_T1
+  duration: StatusEffects.TDO_SogimsuCooldown_T8_Dur
+
+StatusEffects.TDO_SogimsuCooldown_T8_Dur:
+  $base: StatusEffects.TDO_SogimsuCooldown_T1_Dur
+  statModifiers:
+    - StatusEffects.TDO_SogimsuCooldown_T8_DurMod
+
+StatusEffects.TDO_SogimsuCooldown_T8_DurMod:
+  $base: StatusEffects.TDO_SogimsuCooldown_T1_DurMod
+  value: 67.5
+
+StatusEffects.TDO_SogimsuCooldown_T9:
+  $base: StatusEffects.TDO_SogimsuCooldown_T1
+  duration: StatusEffects.TDO_SogimsuCooldown_T9_Dur
+
+StatusEffects.TDO_SogimsuCooldown_T9_Dur:
+  $base: StatusEffects.TDO_SogimsuCooldown_T1_Dur
+  statModifiers:
+    - StatusEffects.TDO_SogimsuCooldown_T9_DurMod
+
+StatusEffects.TDO_SogimsuCooldown_T9_DurMod:
+  $base: StatusEffects.TDO_SogimsuCooldown_T1_DurMod
+  value: 63.75
+
 StatusEffects.TDO_SogimsuWatchdogCamo:
   $type: gamedataStatusEffect_Record
   duration: StatusEffects.TDO_SogimsuWatchdogCamo_Dur
@@ -437,6 +469,36 @@ StatusEffects.TDO_SogimsuWatchdogCamo_DurMod_Cool:
   refStat: BaseStats.Cool
   statType: BaseStats.MaxDuration
   value: 0.25
+
+StatusEffects.TDO_SogimsuWatchdogCamo$(tier):
+  $instances:
+    - { tier: Uncommon }
+    - { tier: UncommonPlus }
+  $base: StatusEffects.TDO_SogimsuWatchdogCamo
+  duration: StatusEffects.TDO_SogimsuWatchdogCamo$(tier)_Dur
+
+StatusEffects.TDO_SogimsuWatchdogCamo$(tier)_Dur:
+  $instances:
+    - { tier: Uncommon }
+    - { tier: UncommonPlus }
+  $base: StatusEffects.TDO_SogimsuWatchdogCamo_Dur
+  statModifiers:
+    - StatusEffects.TDO_SogimsuWatchdogCamo$(tier)_DurMod
+    - StatusEffects.TDO_SogimsuWatchdogCamo$(tier)_DurMod_Cool
+
+StatusEffects.TDO_SogimsuWatchdogCamo$(tier)_DurMod:
+  $instances:
+    - { tier: Uncommon, duration: 3.75 }
+    - { tier: UncommonPlus, duration: 4.375 }
+  $base: StatusEffects.TDO_SogimsuWatchdogCamo_DurMod
+  value: $(duration)
+
+StatusEffects.TDO_SogimsuWatchdogCamo$(tier)_DurMod_Cool:
+  $instances:
+    - { tier: Uncommon, duration: 0.1875 }
+    - { tier: UncommonPlus, duration: 0.21875 }
+  $base: StatusEffects.TDO_SogimsuWatchdogCamo_DurMod_Cool
+  value: $(duration)
 
 StatusEffects.TDO_SogimsuWatchdogCamo_VisionBlocker:
   $type: gamedataGameplayLogicPackage_Record

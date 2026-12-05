@@ -1,0 +1,10 @@
+Items.TDO_$(lowTier):
+  $instances:
+    - { lowTier: JuggernautUncommon }
+    - { lowTier: JuggernautUncommonPlus }
+    - { lowTier: PyrolithUncommon }
+    - { lowTier: PyrolithUncommonPlus }
+    - { lowTier: SogimsuUncommon }
+    - { lowTier: SogimsuUncommonPlus }
+  variants:
+    - Variants.Humanity20Cost

@@ -21,18 +21,32 @@ public let m_sogimsuWatchdogTier: Int32;
 public let m_sogimsuWatchdogTickID: DelayID;
 
 public func TDO_Sogimsu_GetWatchdogDuration(tier: Int32) -> Float {
-  return TDOConfig.LerpTier(TDOConfig.SogimsuDurationMin(), TDOConfig.SogimsuDurationMax(), tier, 7);
+  return TDOConfig.LerpTierFromRare(TDOConfig.SogimsuDurationMin(), TDOConfig.SogimsuDurationMax(), tier, 9);
+}
+
+public func TDO_Sogimsu_GetInterventions(tier: Int32) -> Int32 {
+  return Cast<Int32>(TDOConfig.LerpTierFromRare(TDOConfig.SogimsuInterventionsMin(), TDOConfig.SogimsuInterventionsMax(), tier, 9) + 0.5);
+}
+
+public func TDO_Sogimsu_GetCamoSE(tier: Int32) -> TweakDBID {
+  switch tier {
+    case 1: return t"StatusEffects.TDO_SogimsuWatchdogCamoUncommon";
+    case 2: return t"StatusEffects.TDO_SogimsuWatchdogCamoUncommonPlus";
+  }
+  return t"StatusEffects.TDO_SogimsuWatchdogCamo";
 }
 
 public func TDO_Sogimsu_GetCooldownSE(tier: Int32) -> TweakDBID {
   switch tier {
-    case 1: return t"StatusEffects.TDO_SogimsuCooldown_T1";
-    case 2: return t"StatusEffects.TDO_SogimsuCooldown_T2";
-    case 3: return t"StatusEffects.TDO_SogimsuCooldown_T3";
-    case 4: return t"StatusEffects.TDO_SogimsuCooldown_T4";
-    case 5: return t"StatusEffects.TDO_SogimsuCooldown_T5";
-    case 6: return t"StatusEffects.TDO_SogimsuCooldown_T6";
-    case 7: return t"StatusEffects.TDO_SogimsuCooldown_T7";
+    case 1: return t"StatusEffects.TDO_SogimsuCooldown_T8";
+    case 2: return t"StatusEffects.TDO_SogimsuCooldown_T9";
+    case 3: return t"StatusEffects.TDO_SogimsuCooldown_T1";
+    case 4: return t"StatusEffects.TDO_SogimsuCooldown_T2";
+    case 5: return t"StatusEffects.TDO_SogimsuCooldown_T3";
+    case 6: return t"StatusEffects.TDO_SogimsuCooldown_T4";
+    case 7: return t"StatusEffects.TDO_SogimsuCooldown_T5";
+    case 8: return t"StatusEffects.TDO_SogimsuCooldown_T6";
+    case 9: return t"StatusEffects.TDO_SogimsuCooldown_T7";
   }
   return t"StatusEffects.TDO_SogimsuCooldown_T1";
 }
@@ -89,6 +103,8 @@ public func TDO_Sogimsu_IsOnCooldown() -> Bool {
   if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_SogimsuCooldown_T5") { return true; }
   if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_SogimsuCooldown_T6") { return true; }
   if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_SogimsuCooldown_T7") { return true; }
+  if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_SogimsuCooldown_T8") { return true; }
+  if StatusEffectSystem.ObjectHasStatusEffect(this, t"StatusEffects.TDO_SogimsuCooldown_T9") { return true; }
   return false;
 }
 
@@ -97,7 +113,7 @@ public func TDO_Sogimsu_StartWatchdog(tier: Int32) -> Void {
   let now: Float = EngineTime.ToFloat(GameInstance.GetEngineTime(this.GetGame()));
   let duration: Float = TDO_Sogimsu_GetWatchdogDuration(tier);
 
-  let interventions: Int32 = Cast<Int32>(TDOConfig.LerpTier(TDOConfig.SogimsuInterventionsMin(), TDOConfig.SogimsuInterventionsMax(), tier, 7) + 0.5);
+  let interventions: Int32 = TDO_Sogimsu_GetInterventions(tier);
 
   this.m_sogimsuWatchdogActive = true;
   this.m_sogimsuWatchdogTier = tier;
@@ -293,7 +309,17 @@ public func TDO_Sogimsu_EndWatchdog() -> Void {
   ArrayClear(this.m_sogimsuWatchdogInterventedNPCs);
 
   StatusEffectHelper.RemoveStatusEffect(this, t"StatusEffects.TDO_SogimsuWatchdogActive");
-  StatusEffectHelper.ApplyStatusEffect(this, t"StatusEffects.TDO_SogimsuWatchdogCamo");
+  let camo: TweakDBID = TDO_Sogimsu_GetCamoSE(this.m_sogimsuWatchdogTier);
+  if NotEquals(camo, t"StatusEffects.TDO_SogimsuWatchdogCamo") {
+    StatusEffectHelper.RemoveStatusEffect(this, t"StatusEffects.TDO_SogimsuWatchdogCamo");
+  }
+  if NotEquals(camo, t"StatusEffects.TDO_SogimsuWatchdogCamoUncommon") {
+    StatusEffectHelper.RemoveStatusEffect(this, t"StatusEffects.TDO_SogimsuWatchdogCamoUncommon");
+  }
+  if NotEquals(camo, t"StatusEffects.TDO_SogimsuWatchdogCamoUncommonPlus") {
+    StatusEffectHelper.RemoveStatusEffect(this, t"StatusEffects.TDO_SogimsuWatchdogCamoUncommonPlus");
+  }
+  StatusEffectHelper.ApplyStatusEffect(this, camo);
 
   TDO_Sogimsu_WipeNearbyAwareness(this, 60.0);
 
